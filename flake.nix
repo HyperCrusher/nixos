@@ -69,5 +69,12 @@
       };
 
       formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;
+
+      devShells.${system}.default = nixpkgs.legacyPackages.${system}.mkShellNoCC {
+        packages = with nixpkgs.legacyPackages.${system}; [
+          nixfmt-tree
+          nil
+        ];
+      };
     };
 }
