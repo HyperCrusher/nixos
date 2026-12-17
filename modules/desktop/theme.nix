@@ -6,14 +6,11 @@
     gnome-themes-extra
     papirus-icon-theme
     kdePackages.breeze-icons
-    libsForQt5.qt5ct
-    kdePackages.qt6ct
   ];
 
   environment.sessionVariables = {
     GTK_THEME = "Tokyonight-Dark-BL";
     XCURSOR_THEME = "Qogir-cursors";
-    QT_QPA_PLATFORMTHEME = "qt6ct";
   };
 
   programs.dconf = {
