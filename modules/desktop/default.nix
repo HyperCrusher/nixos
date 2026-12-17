@@ -3,6 +3,7 @@
 {
   imports = [
     ./hyprland.nix
+    ./plymouth.nix
     ./audio.nix
     ./power.nix
     ./fonts.nix

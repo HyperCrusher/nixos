@@ -18,7 +18,6 @@ hl.bind(mainMod .. " + j", hl.dsp.focus({ direction = "down" }))
 hl.bind(mainMod .. " + k", hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + l", hl.dsp.focus({ direction = "right" }))
 
--- Up/Down mirror Right/Left so either hand can switch on a split keyboard
 hl.bind(mainMod .. " + Right", hs.dsp.focus({ workspace = "r+1" }))
 hl.bind(mainMod .. " + Left", hs.dsp.focus({ workspace = "r-1" }))
 hl.bind(mainMod .. " + Up", hs.dsp.focus({ workspace = "r+1" }))

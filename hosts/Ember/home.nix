@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 {
   imports = [
@@ -16,7 +16,21 @@
     vintagestory
     prismlauncher
     pkgsRocm.blender
+    seahorse
   ];
+
+  home.activation.blankDefaultKeyring = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    keyrings="$HOME/.local/share/keyrings"
+    if [ ! -d "$keyrings" ] && [ ! -v DRY_RUN ]; then
+      mkdir -p "$keyrings"
+      chmod 700 "$keyrings"
+      printf '%s\n' '[keyring]' 'display-name=Default keyring' \
+        'ctime=0' 'mtime=0' 'lock-on-idle=false' 'lock-after=false' \
+        > "$keyrings/Default_keyring.keyring"
+      printf '%s\n' 'Default_keyring' > "$keyrings/default"
+      chmod 600 "$keyrings"/*
+    fi
+  '';
 
   dconf.settings."org/virt-manager/virt-manager/connections" = {
     autoconnect = [ "qemu:///system" ];

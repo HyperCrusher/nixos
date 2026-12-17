@@ -54,7 +54,6 @@ hl.window_rule({
 	center = true,
 })
 
--- File pickers opened through the desktop portal
 hl.window_rule({
 	name = "portalFileDialogFloat",
 	match = { class = "^(xdg-desktop-portal-gtk|org\\.freedesktop\\.impl\\.portal\\.desktop\\.kde)$" },
