@@ -35,7 +35,17 @@ nixos-generate-config --root /mnt --show-hardware-config > "$hosts_dir/$machine/
 git -C "$repo_dir" add "hosts/$machine/hardware-configuration.nix"
 
 echo "Installing $machine, this takes a while"
-nixos-install --flake "$repo_dir#$machine"
+attempt=1
+until nixos-install --flake "$repo_dir#$machine" \
+  --option http-connections 4 \
+  --option max-substitution-jobs 2 \
+  --option download-attempts 10 \
+  --option connect-timeout 30; do
+  [[ $attempt -lt 3 ]] || die "The install failed $attempt times in a row. Scroll up for the last error."
+  attempt=$((attempt + 1))
+  echo "That failed. Waiting a bit, then picking up where it left off (try $attempt of 3)" >&2
+  sleep 15
+done
 
 cat <<EOF
 
