@@ -104,6 +104,7 @@ in
   boot.loader.grub = {
     inherit theme;
     splashImage = null;
+    backgroundColor = "#16161e";
     gfxmodeEfi = "2560x1440,1920x1080,auto";
     extraEntries = ''
       menuentry "FIRMWARE" --class firmware {
