@@ -44,7 +44,7 @@ in
 {
   systemd.services.plymouth-quit.serviceConfig.ExecStartPre = pkgs.writeShellScript "plymouth-min-time" ''
     up=$(cut -d. -f1 /proc/uptime)
-    [ "$up" -ge 6 ] || sleep $((6 - up))
+    [ "$up" -ge 20 ] || sleep $((20 - up))
   '';
 
   boot = {
