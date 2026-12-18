@@ -21,15 +21,20 @@ let
     grub-mkfont -s 16 -o $out/mono16.pf2 ${mono}
     grub-mkfont -s 24 -o $out/mono24.pf2 ${mono}
 
-    magick -size 1x4 xc:none -fill 'rgba(0,0,0,0.07)' -draw 'rectangle 0,0 0,1' scan.png
+    magick -size 1x4 xc:'#16161e' -fill '#131319' -draw 'rectangle 0,0 0,1' PNG24:scan.png
     magick -size 2560x1440 tile:scan.png \
-      -background '#16161e' -flatten \
-      -fill 'rgba(187,154,247,0.22)' -draw 'rectangle 0,1210 2560,1212' \
-      -fill 'rgba(125,207,255,0.22)' -draw 'rectangle 64,1216 2624,1217' \
-      -fill 'rgba(187,154,247,0.10)' -draw 'rectangle 0,118 2560,118' \
-      $out/background.png
+      -fill '#1a1b26' -draw 'rectangle 0,1372 2560,1410' \
+      -fill '#16161e' -draw 'rectangle 0,1386 2560,1396' \
+      -fill 'rgba(187,154,247,0.55)' -draw 'rectangle 0,1376 1640,1378' \
+      -fill 'rgba(125,207,255,0.55)' -draw 'rectangle 96,1380 1736,1382' \
+      -fill 'rgba(187,154,247,0.40)' -draw 'rectangle 1900,1398 2560,1400' \
+      -fill 'rgba(125,207,255,0.40)' -draw 'rectangle 1820,1402 2480,1404' \
+      -fill 'rgba(125,207,255,0.45)' -draw 'rectangle 0,1406 420,1408' \
+      -fill 'rgba(187,154,247,0.30)' -draw 'rectangle 1700,126 2560,128' \
+      -fill 'rgba(125,207,255,0.30)' -draw 'rectangle 1760,130 2560,131' \
+      PNG24:$out/background.png
 
-    magick -size 8x8 xc:'rgba(125,207,255,0.14)' select.png
+    magick -size 8x8 xc:'rgba(125,207,255,0.22)' PNG32:select.png
     for p in c n s e w ne nw se sw; do cp select.png $out/select_$p.png; done
 
     cat > $out/theme.txt <<EOF
@@ -41,7 +46,7 @@ let
     title-text: ""
 
     + label { left = 0 top = 16% width = 100% align = "center" color = "#bb9af7" font = "DejaVu Sans Mono Regular 24" text = "${node} // NEBULA-CLASS ORBITAL NODE" }
-    + label { left = 0 top = 21% width = 100% align = "center" color = "#565f89" font = "DejaVu Sans Mono Regular 16" text = "ACCESS LEVEL: ROOT        LOCKOUT: BYPASSED" }
+    + label { left = 0 top = 21% width = 100% align = "center" color = "#737aa2" font = "DejaVu Sans Mono Regular 16" text = "ACCESS LEVEL: ROOT        LOCKOUT: BYPASSED" }
     + label { left = 0 top = 26% width = 100% align = "center" color = "#c0caf5" font = "DejaVu Sans Mono Regular 16" text = "select system to override_" }
 
     + label { left = 22% top = 32% width = 56% align = "left"  color = "#7dcfff" font = "DejaVu Sans Mono Regular 24" text = "⌜" }
@@ -67,7 +72,7 @@ let
       scrollbar = false
     }
 
-    + label { left = 0 top = 78% width = 100% align = "center" color = "#ff9e64" font = "DejaVu Sans Mono Regular 16" text = "FORCE UPLOAD IMMINENT · abort window closing" }
+    + label { id = "__timeout__" left = 0 top = 78% width = 100% align = "center" color = "#ff9e64" font = "DejaVu Sans Mono Regular 16" text = "FORCE UPLOAD IMMINENT · abort window closing" }
     + progress_bar {
       id = "__timeout__"
       left = 25%
@@ -92,7 +97,7 @@ in
     splashImage = null;
     gfxmodeEfi = "2560x1440,1920x1080,auto";
     extraEntries = ''
-      menuentry "FIRMWARE · hardware override" --class firmware {
+      menuentry "FIRMWARE" --class firmware {
         fwsetup
       }
     '';
@@ -100,6 +105,7 @@ in
       ${pkgs.gnused}/bin/sed -i \
         -e 's/^menuentry "NixOS" /menuentry "${node} · live node" /' \
         -e 's/^submenu "NixOS - All configurations" /submenu "PRIOR ORBITS · rollback vectors" /' \
+        -e 's/^menuentry "FIRMWARE" /menuentry "FIRMWARE · hardware override" /' \
         -e 's/menuentry "NixOS - Configuration \([0-9]*\) (\(.*\))" /menuentry "orbit \1 · \2" /' \
         /boot/grub/grub.cfg
     '';
