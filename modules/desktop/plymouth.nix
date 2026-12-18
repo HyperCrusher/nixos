@@ -23,8 +23,6 @@ let
           boot.shown = 0;
           boot.sprite = Sprite();
           boot.sprite.SetZ(10);
-          lift = screen.half.h / 5;
-          flyingman_sprite.SetY(screen.half.h - flyingman_image[0].GetHeight() / 2 - lift);
 
           fun typing_callback() {
             refresh_callback();
@@ -36,20 +34,9 @@ let
             boot.image = Image.Text(boot.text.SubString(0, boot.shown) + cursor, 0.753, 0.792, 0.961, 1, "DejaVu Sans Mono 16");
             boot.sprite.SetImage(boot.image);
             boot.sprite.SetX(screen.half.w - boot.image.GetWidth() / 2);
-            boot.sprite.SetY(screen.half.h + flyingman_image[0].GetHeight() / 2 + 24 - lift);
-            if (progress == 750)
-              show_status("Systems nominal");
+            boot.sprite.SetY(screen.half.h + flyingman_image[0].GetHeight() / 2 + 24);
           }
           Plymouth.SetRefreshFunction(typing_callback);
-
-          fun show_status(text) {
-            status.image = Image.Text(text, 0.733, 0.604, 0.969, 1, "DejaVu Sans Mono 16");
-            status.sprite = Sprite(status.image);
-            status.sprite.SetZ(10);
-            status.sprite.SetX(screen.half.w - status.image.GetWidth() / 2);
-            status.sprite.SetY(screen.half.h + flyingman_image[0].GetHeight() / 2 + 24 - lift + status.image.GetHeight() * 2);
-          }
-          Plymouth.SetMessageFunction(show_status);
           EOF
         '';
       });
