@@ -15,6 +15,10 @@ in
     "hypr/monitors.lua".source = ./hypr/monitors.lua;
     "hypr/rules.lua".source = ./hypr/rules.lua;
     "hypr/hyprpaper.conf".source = ./hypr/hyprpaper.conf;
+    "hypr/startup.mp3".source = pkgs.fetchurl {
+      url = "https://cdn.pixabay.com/download/audio/2025/05/31/audio_ab68e9bc04.mp3?filename=universfield-new-notification-08-352461.mp3";
+      hash = "sha256-htln8sRsRYw357Xsi9sHNMpjD1uaXfeHDHFuWsEbECs=";
+    };
     "hypr/scripts/wallpaper.sh" = {
       source = ./hypr/scripts/wallpaper.sh;
       executable = true;
