@@ -106,6 +106,7 @@ in
         -e 's/^menuentry "NixOS" /menuentry "${node} · live node" /' \
         -e 's/^submenu "NixOS - All configurations" /submenu "PRIOR ORBITS · rollback vectors" /' \
         -e 's/^menuentry "FIRMWARE" /menuentry "FIRMWARE · hardware override" /' \
+        -e "s/^menuentry 'Windows[^']*' /menuentry 'CORPO VESSEL · [QUARANTINED] beacon-live' /" \
         -e 's/menuentry "NixOS - Configuration \([0-9]*\) (\(.*\))" /menuentry "orbit \1 · \2" /' \
         /boot/grub/grub.cfg
     '';

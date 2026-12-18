@@ -57,7 +57,7 @@ in
     ExecStartPre = pkgs.writeShellScript "plymouth-min-time" ''
       up=$(cut -d. -f1 /proc/uptime)
       [ "$up" -ge 17 ] || sleep $((17 - up))
-      ${pkgs.plymouth}/bin/plymouth display-message --text="Systems nominal"
+      ${pkgs.plymouth}/bin/plymouth message --text="Systems nominal"
       sleep 3
     '';
     ExecStart = [
