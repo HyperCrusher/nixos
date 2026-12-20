@@ -12,6 +12,7 @@
     ./theme.nix
     ./emacs.nix
     ./thunar.nix
+    ./brave.nix
     ./packages.nix
   ];
 }

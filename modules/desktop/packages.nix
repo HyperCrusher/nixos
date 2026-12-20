@@ -7,7 +7,6 @@
     pavucontrol
     rofi
     ghostty
-    brave
     waypipe
     ntfs3g
     mako
