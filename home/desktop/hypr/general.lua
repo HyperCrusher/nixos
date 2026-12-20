@@ -4,17 +4,6 @@ hl.env("XCURSOR_SIZE", "24")
 hl.env("QT_QPA_PLATFORMTHEME", "gtk3")
 hl.env("GTK_THEME", os.getenv("GTK_THEME") or "Tokyonight-Dark")
 
-local vendor = io.open("/sys/class/dmi/id/sys_vendor")
-if vendor then
-	local name = vendor:read("*l") or ""
-	vendor:close()
-	if name:find("VMware") then
-		hl.env("AQ_NO_HARDWARE_CURSORS", "1")
-		hl.env("WLR_RENDERER_ALLOW_SOFTWARE", "1")
-		hl.env("GSK_RENDERER", "cairo")
-	end
-end
-
 hs.config({
 	num_workspaces = 5,
 	persistent_workspaces = true,

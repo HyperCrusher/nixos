@@ -19,11 +19,23 @@ let
           cat >> $theme/rings.script <<'EOF'
 
           boot.font = "DejaVu Sans Mono 16";
+          mode = Plymouth.GetMode();
           boot.pre = String("Booting the ");
-          boot.name = String("${machine}");
           boot.post = String(" System");
+          boot.name = String("${machine}");
+          if (mode == "reboot") {
+            boot.pre = String("Cycling the ");
+            boot.post = String(" core_");
+          }
+          if (mode == "shutdown") {
+            boot.pre = String("Powering down the ");
+            boot.post = String(" node_");
+          }
           boot.len = boot.pre.Length() + boot.name.Length() + boot.post.Length();
           boot.shown = 0;
+          boot.delay = 150;
+          if (mode != "boot")
+            boot.delay = 0;
           boot.sprite.pre = Sprite();
           boot.sprite.name = Sprite();
           boot.sprite.post = Sprite();
@@ -53,10 +65,10 @@ let
 
           fun typing_callback() {
             refresh_callback();
-            if (progress % 3 == 0 && boot.shown < boot.len)
+            if (progress > boot.delay && progress % 3 == 0 && boot.shown < boot.len)
               boot.shown++;
             cursor = "_";
-            if (boot.shown == boot.len && Math.Int(progress / 25) % 2 == 1)
+            if ((boot.shown == boot.len || progress <= boot.delay) && Math.Int(progress / 25) % 2 == 1)
               cursor = " ";
             pre = typed(boot.pre, 0);
             name = typed(boot.name, boot.pre.Length());
@@ -84,7 +96,7 @@ in
   systemd.services.plymouth-quit.serviceConfig = {
     ExecStartPre = pkgs.writeShellScript "plymouth-min-time" ''
       up=$(cut -d. -f1 /proc/uptime)
-      [ "$up" -ge 20 ] || sleep $((20 - up))
+      [ "$up" -ge 10 ] || sleep $((10 - up))
     '';
     ExecStart = [
       ""
