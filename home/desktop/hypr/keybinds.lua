@@ -4,6 +4,7 @@ local mainMod = "SUPER" -- modifiers must be uppercase on Hyprland 0.56
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd('emacsclient -c -a ""'))
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("rofi -show drun"))
 hl.bind(mainMod .. " + w", hl.dsp.exec_cmd("~/.config/hypr/scripts/wallpaper.sh"))
+hl.bind(mainMod .. " + u", hl.dsp.exec_cmd("unlock-secrets"))
 hl.bind("Print", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only"))
 
 hl.bind(mainMod .. " + c", hl.dsp.window.close())
