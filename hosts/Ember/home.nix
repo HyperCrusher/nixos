@@ -8,7 +8,9 @@
   ];
 
   home.packages = with pkgs; [
-    discord
+    (discord.overrideAttrs (old: {
+      extraBwrapArgs = (old.extraBwrapArgs or [ ]) ++ [ "--symlink /.host-etc/brave /etc/brave" ];
+    }))
     ani-cli
     android-tools
     android-file-transfer

@@ -30,10 +30,7 @@
 
     emacs-overlay.url = "github:nix-community/emacs-overlay";
 
-    claude-desktop = {
-      url = "github:k3d3/claude-desktop-linux-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    llm-agents.url = "github:numtide/llm-agents.nix";
   };
 
   outputs =

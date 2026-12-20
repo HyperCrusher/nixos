@@ -2,6 +2,9 @@
 
 {
   programs.steam = {
+    package = pkgs.steam.override {
+      extraBwrapArgs = [ "--symlink /.host-etc/brave /etc/brave" ];
+    };
     enable = true;
     extraCompatPackages = [ pkgs.proton-ge-bin ];
     protontricks.enable = true;
