@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-  exec nix-shell -p git fzf age --run#!/usr/bin/env bash
 set -euo pipefail
 
 repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
