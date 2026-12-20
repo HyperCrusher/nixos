@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, inputs, ... }:
 
 {
   imports = [
@@ -61,12 +61,32 @@
 
   programs.git = {
     enable = true;
+    signing = {
+      format = "ssh";
+      key = "~/.ssh/id_github.pub";
+      signByDefault = true;
+    };
     settings = {
       user.name = "Hyper";
       user.email = "hypercrusher@proton.me";
       init.defaultBranch = "master";
+      gpg.ssh.allowedSignersFile = "~/.ssh/allowed_signers";
     };
   };
+
+  programs.ssh = {
+    enable = true;
+    enableDefaultConfig = false;
+    settings."github.com" = {
+      IdentityFile = "~/.ssh/id_github";
+      IdentitiesOnly = "yes";
+      StrictHostKeyChecking = "accept-new";
+    };
+  };
+
+  home.file.".ssh/id_github.pub".source = inputs.nix-secrets + "/github_ssh_key.pub";
+  home.file.".ssh/allowed_signers".text =
+    "hypercrusher@proton.me " + builtins.readFile (inputs.nix-secrets + "/github_ssh_key.pub");
 
   programs.gh = {
     enable = true;

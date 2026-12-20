@@ -14,9 +14,14 @@ if command -v paru >/dev/null 2>&1; then
 fi
 
 if command -v nixos-rebuild >/dev/null 2>&1; then
-  alias rebuild="sudo nixos-rebuild switch --flake $HOME/Repos/nixos"
-  alias update="nix flake update --flake $HOME/Repos/nixos && sudo nixos-rebuild switch --flake $HOME/Repos/nixos"
-  alias relaunch="git -C $HOME/Repos/nixos pull && sudo nixos-rebuild boot --flake $HOME/Repos/nixos && sudo systemctl reboot"
+  alias rebuild="nixos-rebuild switch --sudo --flake $HOME/Repos/nixos"
+  alias update="nix flake update --flake $HOME/Repos/nixos && nixos-rebuild switch --sudo --flake $HOME/Repos/nixos"
+  alias relaunch="git -C $HOME/Repos/nixos pull && nixos-rebuild boot --sudo --flake $HOME/Repos/nixos && sudo systemctl reboot"
+  edit-keys() {
+    local file="${1:-personal}"
+    (cd "$HOME/Repos/nix-secrets" && SOPS_EDITOR="emacsclient -c" sops "secrets/$file.yaml" && git add -A && git commit -qm "Update $file" && git push -q) \
+      && nix flake update nix-secrets --flake "$HOME/Repos/nixos" && rebuild
+  }
 fi
 
 if command -v emacsclient >/dev/null 2>&1; then
@@ -69,6 +74,7 @@ unpack() {
 }
 
 if [[ "$INSIDE_EMACS" == *vterm* ]]; then
+    export EDITOR="emacsclient -c"
     vterm_printf() {
         if [ -n "$TMUX" ] \
             && { [ "${TERM%%-*}" = "tmux" ] \

@@ -633,6 +633,22 @@
         "type": "github"
       }
     },
+    "nix-secrets": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797915521,
+        "narHash": "sha256-lN9A/F8QApuflHxYLgk+DD7d/kj33jOLuCIT8TH4pBg=",
+        "ref": "refs/heads/master",
+        "rev": "cd661fafb82b76b49be413650a58eedb2634a8f4",
+        "revCount": 1,
+        "type": "git",
+        "url": "ssh://git@github.com/HyperCrusher/nix-secrets.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/HyperCrusher/nix-secrets.git"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1797460341,
@@ -777,9 +793,31 @@
         "hyprsplit": "hyprsplit",
         "llm-agents": "llm-agents",
         "nix-index-database": "nix-index-database",
+        "nix-secrets": "nix-secrets",
         "nixpkgs": "nixpkgs_5",
+        "sops-nix": "sops-nix",
         "wallpapers": "wallpapers",
         "wpsFonts": "wpsFonts"
+      }
+    },
+    "sops-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796704025,
+        "narHash": "sha256-aE8NIdGrZ/b9c6htSyYU7kl9tEXyLayCduCYMewX1Yw=",
+        "owner": "Mic92",
+        "repo": "sops-nix",
+        "rev": "031cadb3ecf121a36c6808fd920bc7475e4215e7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Mic92",
+        "repo": "sops-nix",
+        "type": "github"
       }
     },
     "systems": {
