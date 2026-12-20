@@ -13,6 +13,33 @@
     "Thunar/uca.xml".source = ./thunar/uca.xml;
   };
 
+  services.mako = {
+    enable = true;
+    settings = {
+      font = "JetBrainsMono Nerd Font 11";
+      background-color = "#1a1b26";
+      text-color = "#a9b1d6";
+      border-color = "#7aa2f7";
+      border-size = 2;
+      border-radius = 8;
+      padding = "12";
+      margin = "12";
+      width = 360;
+      default-timeout = 15000;
+      ignore-timeout = true;
+      "urgency=low".border-color = "#565f89";
+      "urgency=critical" = {
+        border-color = "#f7768e";
+        default-timeout = 0;
+      };
+    };
+  };
+
+  dconf.settings."org/gnome/nm-applet" = {
+    disable-connected-notifications = true;
+    disable-disconnected-notifications = true;
+  };
+
   xdg.userDirs = {
     enable = true;
     createDirectories = true;

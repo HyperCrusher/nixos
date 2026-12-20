@@ -9,8 +9,8 @@
     ghostty
     waypipe
     ntfs3g
-    mako
     hyprpaper
+    libnotify
     hyprshot
     yazi
     wl-clipboard
