@@ -1,38 +1,48 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
-# NixOS installation script
-set -e
+repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+hosts_dir="$repo_dir/hosts"
 
-if [ $# -ne 1 ]; then
-    echo "Usage: $0 machine-name"
-    exit 1
+die() {
+  echo "$*" >&2
+  exit 1
+}
+
+[[ $EUID -eq 0 ]] || die "This needs root. Try: sudo $0"
+mountpoint -q /mnt || die "Nothing is mounted at /mnt. Partition and mount your disks first."
+
+if ! command -v git >/dev/null 2>&1 || ! command -v fzf >/dev/null 2>&1; then
+  exec nix-shell -p git fzf --run "$(printf '%q ' "$0" "$@")"
 fi
 
-MACHINE=$1
-REPO_DIR="/mnt/etc/nixos"
-HOST_DIR="$REPO_DIR/hosts/$MACHINE"
-CONFIG_FILE="hardware-configuration.nix"
-
-mkdir -p "$HOST_DIR"
-
-nixos-generate-config --root /mnt 
-
-if [ ! -f "$REPO_DIR/$CONFIG_FILE" ]; then
-    echo "Error: Failed to generate hardware configuration"
-    exit 1
+if [[ "$repo_dir" != /mnt/* ]]; then
+  echo "Heads up: this repo is in $repo_dir, not under /mnt, so it won't be on the installed system." >&2
 fi
 
-mv "$REPO_DIR/$CONFIG_FILE" "$HOST_DIR/$CONFIG_FILE"
+mapfile -t machines < <(find "$hosts_dir" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort)
+[[ ${#machines[@]} -gt 0 ]] || die "There are no machine folders in $hosts_dir."
 
-cd "$REPO_DIR"
-git add "$HOST_DIR/$CONFIG_FILE"
-
-echo "Installing NixOS for $MACHINE..."
-nixos-install --flake "$REPO_DIR#$MACHINE"
-
-if [ $? -eq 0 ]; then
-    echo "NixOS installation completed successfully."
-else
-    echo "NixOS installation failed."
-    exit 1
+machine="${1:-}"
+if [[ -z "$machine" ]]; then
+  machine="$(printf '%s\n' "${machines[@]}" | fzf --prompt="Machine > " --height=40% --reverse)" \
+    || die "No machine picked, so nothing was installed."
 fi
+[[ -d "$hosts_dir/$machine" ]] || die "There's no machine called '$machine'. Available: ${machines[*]}"
+
+echo "Writing the hardware config for $machine"
+nixos-generate-config --root /mnt --show-hardware-config > "$hosts_dir/$machine/hardware-configuration.nix"
+git -C "$repo_dir" add "hosts/$machine/hardware-configuration.nix"
+
+echo "Installing $machine, this takes a while"
+nixos-install --flake "$repo_dir#$machine"
+
+cat <<EOF
+
+$machine is installed. Reboot, log in, then run:
+  mkdir -p ~/Repos
+  sudo mv /etc/nixos ~/Repos/nixos
+  sudo chown -R \$USER: ~/Repos/nixos
+  passwd
+  sudo tailscale up --ssh
+EOF

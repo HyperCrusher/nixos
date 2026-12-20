@@ -1,0 +1,15 @@
+{ ... }:
+
+{
+  imports = [
+    ./hyprland.nix
+    ./audio.nix
+    ./power.nix
+    ./fonts.nix
+    ./input-method.nix
+    ./theme.nix
+    ./emacs.nix
+    ./thunar.nix
+    ./packages.nix
+  ];
+}
