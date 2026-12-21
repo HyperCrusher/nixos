@@ -16,7 +16,10 @@
   environment.variables.EDITOR = "nvim";
   environment.localBinInPath = true;
 
-  security.sudo.execWheelOnly = true;
+  security.sudo = {
+    execWheelOnly = true;
+    wheelNeedsPassword = false;
+  };
 
   zramSwap.enable = true;
 

@@ -16,5 +16,10 @@ in
     ];
   };
 
+  services.displayManager.autoLogin = {
+    enable = true;
+    user = username;
+  };
+
   home-manager.users.${username} = import ./home.nix;
 }

@@ -1,0 +1,15 @@
+{ ... }:
+
+{
+  boot = {
+    plymouth.enable = true;
+    consoleLogLevel = 3;
+    initrd.verbose = false;
+    kernelParams = [
+      "quiet"
+      "splash"
+      "loglevel=3"
+      "udev.log_level=3"
+    ];
+  };
+}

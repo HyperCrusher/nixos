@@ -1,4 +1,3 @@
-# placeholder so the flake evaluates, install.sh overwrites it with the real one
 { ... }:
 
 {

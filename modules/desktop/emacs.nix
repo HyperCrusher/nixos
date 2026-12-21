@@ -5,7 +5,7 @@
 
   environment.systemPackages = [
     (pkgs.emacsWithPackagesFromUsePackage {
-      package = pkgs.emacs-igc-pgtk;
+      package = inputs.emacs-overlay.packages.${pkgs.stdenv.hostPlatform.system}.emacs-igc-pgtk;
       config = "";
       defaultInitFile = false;
       alwaysEnsure = true;

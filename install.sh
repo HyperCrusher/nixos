@@ -37,6 +37,8 @@ git -C "$repo_dir" add "hosts/$machine/hardware-configuration.nix"
 echo "Installing $machine, this takes a while"
 attempt=1
 until nixos-install --flake "$repo_dir#$machine" \
+  --option extra-substituters "https://nix-community.cachix.org" \
+  --option extra-trusted-public-keys "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=" \
   --option http-connections 4 \
   --option max-substitution-jobs 2 \
   --option download-attempts 10 \

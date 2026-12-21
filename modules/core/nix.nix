@@ -32,7 +32,7 @@
     fallback = true;
     connect-timeout = 5;
 
-    download-buffer-size = 524288000; # 500 MiB
+    download-buffer-size = 524288000;
   };
 
   nix.channel.enable = false;
