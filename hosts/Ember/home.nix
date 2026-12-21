@@ -17,6 +17,7 @@
     prismlauncher
     pkgsRocm.blender
     seahorse
+    qbittorrent
   ];
 
   home.activation.blankDefaultKeyring = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
