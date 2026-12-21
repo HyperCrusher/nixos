@@ -7,6 +7,8 @@
   :init
   (setq tokyo-dark-transparent-background t
         tokyo-dark-italic-comments t)
+  (add-to-list 'custom-theme-load-path
+               (file-name-directory (locate-library "tokyo-dark-theme")))
   (load-theme 'tokyo-dark t))
 
 (use-package solaire-mode
