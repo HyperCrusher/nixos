@@ -62,7 +62,7 @@ hl.config({
 		repeat_delay = 400,
 	},
 
-	misc = { disable_hyprland_logo = true, background_color = 0x16161e },
+	misc = { disable_hyprland_logo = true, background_color = "rgb(16161e)" },
 	animations = { enabled = false },
 	cursor = { no_warps = true },
 	ecosystem = { no_update_news = true, no_donation_nag = true },
