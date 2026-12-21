@@ -7,10 +7,10 @@ let
     (pkgs.adi1090x-plymouth-themes.override { selected_themes = [ "rings" ]; }).overrideAttrs
       (old: {
         nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.imagemagick ];
-        postInstall = ''
+        installPhase = old.installPhase + ''
           theme=$out/share/plymouth/themes/rings
           for f in $theme/*.png; do
-            magick "$f" -colorspace gray +level-colors '${bg},${fg}' "$f"
+            magick "$f" -colorspace gray -colorspace sRGB +level-colors '${bg},${fg}' "$f"
           done
           sed -i \
             -e 's/Image.Text(\(.*\), 1, 1, 1)/Image.Text(\1, 0.753, 0.792, 0.961)/' \
@@ -19,7 +19,7 @@ let
             $theme/rings.script
           cat >> $theme/rings.script <<'EOF'
 
-          boot.text = "Booting the ${machine} System";
+          boot.text = String("Booting the ${machine} System");
           boot.len = boot.text.Length();
           boot.shown = 0;
           boot.sprite = Sprite();
