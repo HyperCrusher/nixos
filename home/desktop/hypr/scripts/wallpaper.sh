@@ -16,5 +16,5 @@ fi
 
 for monitor in "${monitors[@]}"; do
   randomWall="${walls[RANDOM % ${#walls[@]}]}"
-  hyprctl hyprpaper wallpaper "$monitor,$randomWall"
+  hyprctl hyprpaper reload "$monitor,$randomWall"
 done
