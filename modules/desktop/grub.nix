@@ -47,11 +47,11 @@ let
     desktop-color: "#16161e"
     terminal-font: "DejaVu Sans Mono Regular 16"
     terminal-box: "term_*.png"
-    terminal-left: 0
-    terminal-top: 0
-    terminal-width: 100%
-    terminal-height: 100%
-    terminal-border: 0
+    terminal-left: "0"
+    terminal-top: "0"
+    terminal-width: "100%"
+    terminal-height: "100%"
+    terminal-border: "0"
     title-text: ""
 
     + label { left = 0 top = 16% width = 100% align = "center" color = "#bb9af7" font = "DejaVu Sans Mono Regular 24" text = "${node} // NEBULA-CLASS ORBITAL NODE" }
