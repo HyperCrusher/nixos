@@ -2,69 +2,102 @@
 
 * My NixOS Setup
 
-Welcome! This repo holds the configuration for my NixOS system(s).
+Welcome! This repo holds the configuration for my NixOS system(s), and the user side of things for a machine or two that aren't NixOS.
 
-It's a complete rewrite of a previous attempt that got... well, let's just say "overly ambitious". I tried managing *everything* through Nix, including every single app config file, and it became a pain.
+It's a rewrite of a previous attempt that got... well, let's just say "overly ambitious". I tried managing *everything* through Nix, every single app config file, and it became a pain. Then I swung the other way and split my dotfiles off into their own repo, which was tidy right up until I wanted the two halves to agree on anything.
 
-The file-structure has been made much simply and flatter without sacraficing its modularity. The previous system was modular for the sake of it where as this structure is modular where it makes sense.
+So this is the third go. Everything lives here again, but with a clearer line down the middle, and the file structure is flat enough that I can find things.
 
 * Keep It Simple
 
 The core idea now is:
-1.  *This repo manages the *system*:* Installing packages, setting up system services, hardware config, basic user setup, etc.
-2.  *Application configs (dotfiles) live elsewhere:* My detailed configs for Emacs, Zsh, Hyprland themes/keybinds, etc., are separate.
+1. *=modules/= is the system:* packages, services, hardware, boot, users. Stuff that needs root and a rebuild.
+2. *=home/= is me:* my shell, my editor, Hyprland, the browser, secrets I carry around. Managed with Home Manager, but still plain config files where that makes sense.
+3. *=hosts/= is where they meet:* one folder per machine saying which of the above it wants, plus whatever is unique to that box.
 
-*Where are the dotfiles?*
+Home Manager runs as a NixOS module, so one =rebuild= does both halves. The configs that I poke at daily, Emacs mostly, are symlinked straight out of the repo rather than copied into the store. Editing them is just editing them. No rebuild.
 
-Right here: [[https://github.com/hypercrusher/dotfiles][dotfiles]]
+Most of the Nix files are short and do one thing. If a file is long, it's because the thing it configures is long.
 
-This separation makes both parts easier to manage. System updates via `nixos-rebuild` are for the system, and tweaking my editor doesn't require a full rebuild.
+* What's In Here
 
-* What This Nix Config *Does* Handle
+- *Hyprland*, configured in Lua, with a dwindle layout and per-monitor workspaces.
+- *Emacs* as the editor for everything, running as a daemon.
+- *Zsh*, *Ghostty*, *rofi*, *Thunar*, *Brave*, all themed Tokyo Night as far as each of them allows.
+- *Boot*: GRUB with a themed menu, Plymouth with a typewriter splash, dual boot with Windows. There's a startup sound. I regret nothing.
+- *Secrets* via sops-nix. A hardware key unlocks the personal ones once per login, the machine's own key handles anything needed at boot, and the encrypted files themselves live in a private repo that gets pulled in as a flake input. Nothing secret touches this repo.
+- *Gaming*, *virtualisation*, a Jellyfin server, Proton VPN that connects itself at login, and the usual pile of things a desktop needs.
 
-- Installing system-wide packages.
-- Setting up systemd services, networking, users.
-- Configuring stuff that integrates tightly with NixOS, like:
-  - Setting global Git `user.name` and `user.email`.
-  - Installing Hyprland and necessary plugins (the *actual* `hyprland.conf` is in the dotfiles repo).
-  - Display manager, drivers, bootloader, etc.
-  - Secrets management
+* Structure
 
-Basically, if it's about the OS foundation or needs Nix magic, it's probably here.
+#+BEGIN_EXAMPLE
+flake.nix          inputs, and one nixosConfiguration per folder in hosts/
+install.sh         fresh install, start to finish
+modules/
+  core/            nix settings, console, ssh, hardware key, sops, base packages
+  desktop/         hyprland, boot, audio, fonts, theme, desktop packages
+home/
+  core/            zsh, personal sops secrets, editors
+  desktop/         hyprland lua, ghostty, rofi, thunar, brave, proton vpn
+  editors/         emacs
+  arch.nix         home config on its own, for non-NixOS machines
+hosts/
+  Ember/           my desktop
+#+END_EXAMPLE
 
-* What This Config *Doesn't* Handle (Anymore)
+Adding a machine is a new folder under =hosts/= with a =default.nix= that imports the modules it wants. The flake picks it up by name, nothing to register.
 
-- The specific contents of configuration files for things like neovim, emacs, tmux etc.
-- Most application themes, keybinds, and detailed settings.
+* Day To Day
 
-Those belong in the [[https://github.com/hypercrusher/dotfiles][dotfiles repo]].
+A few aliases from the zsh config, since they're what I actually type:
 
-* Why the Change?
-
-- *Simpler:* Nix config focuses on its strengths.
-- *Faster:* Dotfile changes don't need `nixos-rebuild`.
-- *Cleaner:* Less entanglement between system and app configs.
-
-* Structure & Usage
-
-This setup uses Nix Flakes. You'll typically find:
-- =flake.nix=: Inputs and outputs.
-- =config.nix= / `common/`: System-level settings.
-- =hosts/{machine}=: for machine-specific stuff.
-- =hosts/{machine}/home.nix=: for User-level settings managed by Nix (via Home Manager).
-
-To apply (mostly for my reference):
 #+BEGIN_SRC bash
-# Apply system config
-sudo nixos-rebuild boot --flake .#home-desktop
+rebuild    # nixos-rebuild switch, the usual
+update     # bump every flake input, then rebuild
+relaunch   # pull, rebuild for next boot, reboot
+edit-keys  # open the secrets file, commit, push, pull it back in, rebuild
 #+END_SRC
 
-*** Installing
+Without the aliases it's just:
 
-Included is a install.sh script that should make it simple to install this config, taking care of generating the hardware config adding it to git to avoid file not found errors and building the config
-~./install.sh home-desktop~ for example
+#+BEGIN_SRC bash
+nixos-rebuild switch --sudo --flake ~/Repos/nixos
+#+END_SRC
 
+The flake has a dev shell with the formatter and a Nix language server. =nix fmt= before committing keeps things consistent.
+
+* Installing
+
+Boot the NixOS minimal ISO, get online, partition the disk however you like with a FAT32 EFI partition, and mount it all at =/mnt= with the EFI partition at =/mnt/boot=. Then:
+
+#+BEGIN_SRC bash
+git clone https://github.com/HyperCrusher/nixos /mnt/home/nixos
+cd /mnt/home/nixos
+sudo ./install.sh Ember
+#+END_SRC
+
+Leave off the machine name and it gives you a picker. The script then:
+
+1. Writes the hardware config for this machine and adds it to git, so the flake can see it.
+2. Asks for the hardware key. One PIN, one touch, and the installer can reach the private secrets repo.
+3. Makes a key for the machine and shows it, then waits. This is the moment to add that key to the secrets repo so the machine can read what it needs at boot. Press Enter when that's pushed.
+4. Installs. Retries a couple of times if the network flakes out mid-download.
+5. Moves the repo into your home, clones the secrets repo next to it, and prints the machine key one more time for later.
+
+Reboot, log in, touch the key when the prompt appears, and that's the whole thing. Password, SSH key, git signing, API keys all come from the secrets repo. Nothing to type in afterwards.
+
+If you're not me, the secrets part won't work for you, since you don't have my key. Swap =modules/core/sops.nix= and =home/core/sops.nix= for your own, or delete them and set a password the old way.
+
+* Not On NixOS?
+
+The home half stands on its own. On Arch or anything else with Nix installed:
+
+#+BEGIN_SRC bash
+home-manager switch --flake ~/Repos/nixos#Hyper
+#+END_SRC
+
+That's =home/arch.nix=, which pulls in the same =home/core= and =home/desktop= as the NixOS hosts do. Same shell, same editor, same Hyprland config, no system half.
 
 * That's It!
 
-Feel free to look around. It's geared towards my setup, but hopefully, the split between system config and dotfiles makes sense. Cheers!
+Feel free to look around. It's geared towards my setup, but hopefully the layout makes sense and some of it is worth stealing. Cheers!
