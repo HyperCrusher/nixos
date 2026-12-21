@@ -20,6 +20,7 @@ end
 
 hl.on("hyprland.start", function()
 	spawn("hyprpaper", { delay = 1000 })
+	spawn("mpv --no-terminal --no-video ~/.config/hypr/startup.mp3", { delay = 1500 })
 	spawn("emacs --daemon")
 
 	after(5000, function()

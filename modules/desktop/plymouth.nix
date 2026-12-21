@@ -37,15 +37,33 @@ let
             boot.sprite.SetY(screen.half.h + flyingman_image[0].GetHeight() / 2 + 24);
           }
           Plymouth.SetRefreshFunction(typing_callback);
+
+          fun quit_callback() {
+            boot.image = Image.Text(boot.text, 0.753, 0.792, 0.961, 1, "DejaVu Sans Mono 16");
+            boot.sprite.SetImage(boot.image);
+            boot.sprite.SetX(screen.half.w - boot.image.GetWidth() / 2);
+            status.image = Image.Text("Systems nominal", 0.733, 0.604, 0.969, 1, "DejaVu Sans Mono 16");
+            status.sprite = Sprite(status.image);
+            status.sprite.SetZ(10);
+            status.sprite.SetX(screen.half.w - status.image.GetWidth() / 2);
+            status.sprite.SetY(boot.sprite.GetY() + boot.image.GetHeight() * 2);
+          }
+          Plymouth.SetQuitFunction(quit_callback);
           EOF
         '';
       });
 in
 {
-  systemd.services.plymouth-quit.serviceConfig.ExecStartPre = pkgs.writeShellScript "plymouth-min-time" ''
-    up=$(cut -d. -f1 /proc/uptime)
-    [ "$up" -ge 20 ] || sleep $((20 - up))
-  '';
+  systemd.services.plymouth-quit.serviceConfig = {
+    ExecStartPre = pkgs.writeShellScript "plymouth-min-time" ''
+      up=$(cut -d. -f1 /proc/uptime)
+      [ "$up" -ge 20 ] || sleep $((20 - up))
+    '';
+    ExecStart = [
+      ""
+      "${pkgs.plymouth}/bin/plymouth quit --retain-splash"
+    ];
+  };
 
   boot = {
     plymouth = {
