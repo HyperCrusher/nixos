@@ -20,10 +20,6 @@
       BrowserSignin = 0;
       SyncDisabled = true;
       MetricsReportingEnabled = false;
-      BraveRewardsDisabled = true;
-      BraveWalletDisabled = true;
-      BraveVPNDisabled = 1;
-      BraveAIChatEnabled = false;
       TorDisabled = true;
       DefaultSearchProviderEnabled = true;
       DefaultSearchProviderName = "Google";
