@@ -16,6 +16,7 @@ fi
 if command -v nixos-rebuild >/dev/null 2>&1; then
   alias rebuild="sudo nixos-rebuild switch --flake $HOME/Repos/nixos"
   alias update="nix flake update --flake $HOME/Repos/nixos && sudo nixos-rebuild switch --flake $HOME/Repos/nixos"
+  alias relaunch="git -C $HOME/Repos/nixos pull && sudo nixos-rebuild boot --flake $HOME/Repos/nixos && sudo systemctl reboot"
 fi
 
 if command -v emacsclient >/dev/null 2>&1; then
