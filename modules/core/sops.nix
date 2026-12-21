@@ -6,14 +6,15 @@
 }:
 
 let
-  file = inputs.nix-secrets + "/secrets/${machine}.yaml";
+  hostFile = inputs.nix-secrets + "/secrets/${machine}.yaml";
 in
 {
   imports = [ inputs.sops-nix.nixosModules.sops ];
 
-  sops = lib.mkIf (builtins.pathExists file) {
-    defaultSopsFile = file;
+  sops = {
     age.keyFile = "/var/lib/sops-nix/key.txt";
-    secrets.example = { };
+    defaultSopsFile = inputs.nix-secrets + "/secrets/shared.yaml";
+    secrets.hyper_password_hash.neededForUsers = true;
+    secrets.example = lib.mkIf (builtins.pathExists hostFile) { sopsFile = hostFile; };
   };
 }

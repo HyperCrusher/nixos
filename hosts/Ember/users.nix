@@ -1,12 +1,14 @@
-{ ... }:
+{ config, ... }:
 
 let
   username = "Hyper";
 in
 {
+  users.mutableUsers = false;
+
   users.users.${username} = {
     isNormalUser = true;
-    initialPassword = "changeme";
+    hashedPasswordFile = config.sops.secrets.hyper_password_hash.path;
     extraGroups = [
       "wheel"
       "networkmanager"

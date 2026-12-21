@@ -59,15 +59,15 @@ cat <<EOF
 This machine's secrets key is:
   $host_age_key
 
-If secrets/$machine.yaml exists in nix-secrets it must list this key, or the
-install will fail to decrypt it. Add the key to .sops.yaml there, run
-sops updatekeys secrets/$machine.yaml, and push, then continue.
+Add it to .sops.yaml in nix-secrets, run sops updatekeys on secrets/shared.yaml
+(and secrets/$machine.yaml if it exists), push, then continue. The install
+cannot decrypt your password without it.
 EOF
 read -rp "Press Enter to install "
 
 echo "Installing $machine, this takes a while"
 attempt=1
-until nixos-install --flake "$repo_dir#$machine" \
+until nixos-install --no-root-passwd --flake "$repo_dir#$machine" \
   --option extra-substituters "https://nix-community.cachix.org https://cache.numtide.com" \
   --option extra-trusted-public-keys "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=" \
   --option http-connections 4 \
@@ -104,7 +104,6 @@ nixos-enter --root /mnt -c "chown -R $user: $user_home/Repos"
 cat <<EOF
 
 Done. Reboot, log in as $user, then:
-  passwd
   sudo tailscale up --ssh
 
 Secrets key again, for later: $host_age_key
