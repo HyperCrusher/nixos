@@ -11,6 +11,7 @@ if vendor then
 	if name:find("VMware") then
 		hl.env("AQ_NO_HARDWARE_CURSORS", "1")
 		hl.env("WLR_RENDERER_ALLOW_SOFTWARE", "1")
+		hl.env("GSK_RENDERER", "cairo")
 	end
 end
 
