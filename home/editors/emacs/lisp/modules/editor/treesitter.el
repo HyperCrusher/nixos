@@ -1,44 +1,11 @@
 ;;; -*- lexical-binding: t; -*-
 (setq treesit-language-source-alist
-      '((bash "https://github.com/tree-sitter/tree-sitter-bash")
-        (c "https://github.com/tree-sitter/tree-sitter-c")
-        (cpp "https://github.com/tree-sitter/tree-sitter-cpp")
-        (c-sharp "https://github.com/tree-sitter/tree-sitter-c-sharp")
-        (css "https://github.com/tree-sitter/tree-sitter-css")
-        (glsl "https://github.com/tree-sitter-grammars/tree-sitter-glsl")
-        (go "https://github.com/tree-sitter/tree-sitter-go")
-        (gpg-config "https://github.com/tree-sitter-grammars/tree-sitter-gpg-config")
-        (haskell "https://github.com/tree-sitter-grammars/tree-sitter-haskell")
+      '((gpg-config "https://github.com/tree-sitter-grammars/tree-sitter-gpg-config")
         (hlsl "https://github.com/tree-sitter-grammars/tree-sitter-hlsl")
-        (html "https://github.com/tree-sitter/tree-sitter-html")
-        (hyprlang "https://github.com/WhySoBad/tree-sitter-hyprlang/" "color-declarations")
-        (javascript "https://github.com/tree-sitter/tree-sitter-javascript" "master" "src")
-        (json "https://github.com/tree-sitter/tree-sitter-json")
-        (kotlin "https://github.com/tree-sitter-grammars/tree-sitter-kotlin")
-        (make "https://github.com/tree-sitter-grammars/tree-sitter-make")
-        (markdown "https://github.com/ikatyang/tree-sitter-markdown")
-        (odin "https://github.com/tree-sitter-grammars/tree-sitter-odin")
-        (python "https://github.com/tree-sitter/tree-sitter-python")
-        (rust "https://github.com/tree-sitter/tree-sitter-rust")
-        (scss "https://github.com/tree-sitter-grammars/tree-sitter-scss")
-        (slint "https://github.com/slint-ui/tree-sitter-slint")
-        (ssh-config "https://github.com/tree-sitter-grammars/tree-sitter-ssh-config")
-        (svelte "https://github.com/tree-sitter-grammars/tree-sitter-svelte")
-        (toml "https://github.com/tree-sitter-grammars/tree-sitter-toml")
-        (tsx "https://github.com/tree-sitter/tree-sitter-typescript" "master" "tsx/src")
-        (typescript "https://github.com/tree-sitter/tree-sitter-typescript" "master" "typescript/src")
-        (wgsl "https://github.com/tree-sitter-grammars/tree-sitter-wgsl-bevy")
-        (yuck "https://github.com/tree-sitter-grammars/tree-sitter-yuck")
-        (zig "https://github.com/tree-sitter-grammars/tree-sitter-zig")))
+        (ssh-config "https://github.com/tree-sitter-grammars/tree-sitter-ssh-config")))
 
 (setq treesit-load-name-override-list
-      '((gpg-config "libtree-sitter-gpg-config" "tree_sitter_gpg")
-        (wgsl "libtree-sitter-wgsl" "tree_sitter_wgsl_bevy")))
-
-(defun treesit-install-all-grammars ()
-  (interactive)
-  (dolist (lang treesit-language-source-alist)
-    (treesit-install-language-grammar (car lang))))
+      '((gpg-config "libtree-sitter-gpg-config" "tree_sitter_gpg")))
 
 (defun treesit-install-missing-grammars ()
   (interactive)
@@ -46,6 +13,12 @@
     (unless (treesit-language-available-p (car lang))
       (treesit-install-language-grammar (car lang)))))
 
+(use-package nix-ts-mode
+  :mode "\\.nix\\'")
+
+(use-package eglot
+  :straight (:type built-in)
+  :hook (nix-ts-mode . eglot-ensure))
 
 (use-package fasm-mode :mode ("\\.asm\\'" . fasm-mode))
 

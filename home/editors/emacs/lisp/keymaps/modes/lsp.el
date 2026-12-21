@@ -20,8 +20,14 @@
     "d" (lambda ()
           (interactive)
           (evil-set-jump)
-          (lsp-bridge-find-def))
-    "k" #'lsp-bridge-popup-documentation
+          (if (and (fboundp 'eglot-managed-p) (eglot-managed-p))
+              (call-interactively #'xref-find-definitions)
+            (lsp-bridge-find-def)))
+    "k" (lambda ()
+          (interactive)
+          (if (and (fboundp 'eglot-managed-p) (eglot-managed-p))
+              (eldoc-doc-buffer t)
+            (lsp-bridge-popup-documentation)))
     "f" #'apheleia-format-buffer))
 
 (with-eval-after-load 'evil
