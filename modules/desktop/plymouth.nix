@@ -1,7 +1,6 @@
 { pkgs, machine, ... }:
 
 let
-  bg = "#16161e";
   fg = "#c0caf5";
   rings =
     (pkgs.adi1090x-plymouth-themes.override { selected_themes = [ "rings" ]; }).overrideAttrs
@@ -10,7 +9,7 @@ let
         installPhase = old.installPhase + ''
           theme=$out/share/plymouth/themes/rings
           for f in $theme/*.png; do
-            magick "$f" -colorspace gray -colorspace sRGB +level-colors '${bg},${fg}' "$f"
+            magick "$f" -colorspace gray -alpha copy -fill '${fg}' -colorize 100 "$f"
           done
           sed -i \
             -e 's/Image.Text(\(.*\), 1, 1, 1)/Image.Text(\1, 0.753, 0.792, 0.961)/' \
@@ -43,6 +42,11 @@ let
       });
 in
 {
+  systemd.services.plymouth-quit.serviceConfig.ExecStartPre = pkgs.writeShellScript "plymouth-min-time" ''
+    up=$(cut -d. -f1 /proc/uptime)
+    [ "$up" -ge 6 ] || sleep $((6 - up))
+  '';
+
   boot = {
     plymouth = {
       enable = true;
