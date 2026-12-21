@@ -4,6 +4,7 @@
   imports = [
     ./hyprland.nix
     ./brave.nix
+    ./protonvpn.nix
   ];
 
   xdg.configFile = {
