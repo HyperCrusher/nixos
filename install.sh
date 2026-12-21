@@ -49,12 +49,28 @@ until nixos-install --flake "$repo_dir#$machine" \
   sleep 15
 done
 
+mapfile -t users < <(awk -F: '$3 >= 1000 && $3 < 60000 { print $1 }' /mnt/etc/passwd | sort)
+
+user="${users[0]}"
+if [[ ${#users[@]} -gt 1 ]]; then
+  user="$(printf '%s\n' "${users[@]}" | fzf --prompt="Who owns the repo? > " --height=40% --reverse)" \
+    || die "No user picked. Install is done, repo is still in $repo_dir."
+fi
+user_home="$(awk -F: -v u="$user" '$1 == u { print $6 }' /mnt/etc/passwd)"
+dest="/mnt$user_home/Repos/nixos"
+
+echo "Moving the repo to $user's home"
+mkdir -p "$(dirname "$dest")"
+if [[ "$repo_dir" == /mnt/* ]]; then
+  mv "$repo_dir" "$dest"
+else
+  cp -a "$repo_dir" "$dest"
+fi
+nixos-enter --root /mnt -c "chown -R $user: $user_home/Repos"
+
 cat <<EOF
 
-$machine is installed. Reboot, log in, then run:
-  mkdir -p ~/Repos
-  sudo mv /etc/nixos ~/Repos/nixos
-  sudo chown -R \$USER: ~/Repos/nixos
+Done. Reboot, log in as $user, then:
   passwd
   sudo tailscale up --ssh
 EOF
