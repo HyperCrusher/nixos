@@ -4,6 +4,7 @@
   imports = [
     ./hyprland.nix
     ./plymouth.nix
+    ./grub.nix
     ./audio.nix
     ./power.nix
     ./fonts.nix

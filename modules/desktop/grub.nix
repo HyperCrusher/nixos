@@ -1,0 +1,107 @@
+{
+  pkgs,
+  lib,
+  machine,
+  ...
+}:
+
+let
+  node = lib.toUpper machine;
+  mono = "${pkgs.dejavu_fonts}/share/fonts/truetype/DejaVuSansMono.ttf";
+  theme =
+    pkgs.runCommand "grub-theme-${machine}"
+      {
+        nativeBuildInputs = [
+          pkgs.imagemagick
+          pkgs.grub2
+        ];
+      }
+      ''
+    mkdir -p $out
+    grub-mkfont -s 16 -o $out/mono16.pf2 ${mono}
+    grub-mkfont -s 24 -o $out/mono24.pf2 ${mono}
+
+    magick -size 1x4 xc:none -fill 'rgba(0,0,0,0.07)' -draw 'rectangle 0,0 0,1' scan.png
+    magick -size 2560x1440 tile:scan.png \
+      -background '#16161e' -flatten \
+      -fill 'rgba(187,154,247,0.22)' -draw 'rectangle 0,1210 2560,1212' \
+      -fill 'rgba(125,207,255,0.22)' -draw 'rectangle 64,1216 2624,1217' \
+      -fill 'rgba(187,154,247,0.10)' -draw 'rectangle 0,118 2560,118' \
+      $out/background.png
+
+    magick -size 8x8 xc:'rgba(125,207,255,0.14)' select.png
+    for p in c n s e w ne nw se sw; do cp select.png $out/select_$p.png; done
+
+    cat > $out/theme.txt <<EOF
+    desktop-image: "background.png"
+    desktop-image-scale-method: "crop"
+    desktop-color: "#16161e"
+    terminal-font: "DejaVu Sans Mono Regular 16"
+    terminal-box: "select_*.png"
+    title-text: ""
+
+    + label { left = 0 top = 16% width = 100% align = "center" color = "#bb9af7" font = "DejaVu Sans Mono Regular 24" text = "${node} // NEBULA-CLASS ORBITAL NODE" }
+    + label { left = 0 top = 21% width = 100% align = "center" color = "#565f89" font = "DejaVu Sans Mono Regular 16" text = "ACCESS LEVEL: ROOT        LOCKOUT: BYPASSED" }
+    + label { left = 0 top = 26% width = 100% align = "center" color = "#c0caf5" font = "DejaVu Sans Mono Regular 16" text = "select system to override_" }
+
+    + label { left = 22% top = 32% width = 56% align = "left"  color = "#7dcfff" font = "DejaVu Sans Mono Regular 24" text = "⌜" }
+    + label { left = 22% top = 32% width = 56% align = "right" color = "#7dcfff" font = "DejaVu Sans Mono Regular 24" text = "⌝" }
+    + label { left = 22% top = 70% width = 56% align = "left"  color = "#7dcfff" font = "DejaVu Sans Mono Regular 24" text = "⌞" }
+    + label { left = 22% top = 70% width = 56% align = "right" color = "#7dcfff" font = "DejaVu Sans Mono Regular 24" text = "⌟" }
+
+    + boot_menu {
+      left = 25%
+      top = 36%
+      width = 50%
+      height = 34%
+      item_font = "DejaVu Sans Mono Regular 16"
+      item_color = "#a9b1d6"
+      selected_item_color = "#7dcfff"
+      selected_item_pixmap_style = "select_*.png"
+      item_height = 36
+      item_padding = 8
+      item_spacing = 6
+      icon_width = 0
+      icon_height = 0
+      item_icon_space = 0
+      scrollbar = false
+    }
+
+    + label { left = 0 top = 78% width = 100% align = "center" color = "#ff9e64" font = "DejaVu Sans Mono Regular 16" text = "FORCE UPLOAD IMMINENT · abort window closing" }
+    + progress_bar {
+      id = "__timeout__"
+      left = 25%
+      top = 82%
+      width = 50%
+      height = 18
+      fg_color = "#7dcfff"
+      bg_color = "#1f2335"
+      border_color = "#16161e"
+      text_color = "#16161e"
+      font = "DejaVu Sans Mono Regular 16"
+      text = "@TIMEOUT_NOTIFICATION_SHORT@"
+    }
+
+    + label { left = 0 top = 90% width = 100% align = "center" color = "#565f89" font = "DejaVu Sans Mono Regular 16" text = "↑↓ cycle   ⏎ jack in   e tamper   c raw shell" }
+    EOF
+  '';
+in
+{
+  boot.loader.grub = {
+    inherit theme;
+    splashImage = null;
+    gfxmodeEfi = "2560x1440,1920x1080,auto";
+    extraEntries = ''
+      menuentry "FIRMWARE · hardware override" --class firmware {
+        fwsetup
+      }
+    '';
+    extraInstallCommands = ''
+      ${pkgs.gnused}/bin/sed -i \
+        -e 's/^menuentry "NixOS" /menuentry "${node} · live node" /' \
+        -e 's/^submenu "NixOS - All configurations" /submenu "PRIOR ORBITS · rollback vectors" /' \
+        -e 's/menuentry "NixOS - Configuration \([0-9]*\) (\(.*\))" /menuentry "orbit \1 · \2" /' \
+        /boot/grub/grub.cfg
+    '';
+  };
+}
