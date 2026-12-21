@@ -12,9 +12,3 @@
    :states 'normal
    :keymaps 'gptel-mode-map
    "S-<return>" #'gptel-send))
-
-(with-eval-after-load 'aidermacs
-  (general-define-key
-   :states 'normal
-   :prefix "SPC"
-   "a" 'aidermacs-transient-menu))
