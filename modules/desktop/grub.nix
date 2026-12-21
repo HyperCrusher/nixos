@@ -35,23 +35,14 @@ let
       PNG24:$out/background.png
 
     magick -size 8x8 xc:'rgba(125,207,255,0.22)' PNG32:select.png
-    magick -size 8x8 xc:'#16161e' PNG24:term.png
-    for p in c n s e w ne nw se sw; do
-      cp select.png $out/select_$p.png
-      cp term.png $out/term_$p.png
-    done
+    for p in c n s e w ne nw se sw; do cp select.png $out/select_$p.png; done
 
     cat > $out/theme.txt <<EOF
     desktop-image: "background.png"
     desktop-image-scale-method: "crop"
     desktop-color: "#16161e"
     terminal-font: "DejaVu Sans Mono Regular 16"
-    terminal-box: "term_*.png"
-    terminal-left: "0"
-    terminal-top: "0"
-    terminal-width: "100%"
-    terminal-height: "100%"
-    terminal-border: "0"
+    terminal-box: "select_*.png"
     title-text: ""
 
     + label { left = 0 top = 16% width = 100% align = "center" color = "#bb9af7" font = "DejaVu Sans Mono Regular 24" text = "${node} // NEBULA-CLASS ORBITAL NODE" }
