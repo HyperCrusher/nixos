@@ -29,6 +29,12 @@
 
   services.polkit-gnome.enable = true;
 
+  qt = {
+    enable = true;
+    platformTheme.name = "gtk3";
+    style.name = "breeze";
+  };
+
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {

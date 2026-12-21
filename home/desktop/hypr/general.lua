@@ -1,7 +1,7 @@
 local hs = require("hyprsplit")
 hl.env("XCURSOR_THEME", os.getenv("XCURSOR_THEME") or "Qogir-Manjaro-cursors")
 hl.env("XCURSOR_SIZE", "24")
-hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
+hl.env("QT_QPA_PLATFORMTHEME", "gtk3")
 hl.env("GTK_THEME", os.getenv("GTK_THEME") or "Tokyonight-Dark")
 
 local vendor = io.open("/sys/class/dmi/id/sys_vendor")
