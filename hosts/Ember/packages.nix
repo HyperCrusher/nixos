@@ -1,11 +1,20 @@
 { pkgs, inputs, ... }:
 
+let
+  claude-desktop =
+    inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop.override
+      {
+        nodePackages.asar = pkgs.asar;
+      };
+in
 {
   environment.systemPackages = with pkgs; [
     gnupg
     proton-vpn
     whois
-    inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop-with-fhs
+    claude-desktop
+    nodejs
+    uv
   ];
 
   programs.gnupg.agent.enable = true;
