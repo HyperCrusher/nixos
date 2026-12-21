@@ -18,11 +18,38 @@ let
             $theme/rings.script
           cat >> $theme/rings.script <<'EOF'
 
-          boot.text = String("Booting the ${machine} System");
-          boot.len = boot.text.Length();
+          boot.font = "DejaVu Sans Mono 16";
+          boot.pre = String("Booting the ");
+          boot.name = String("${machine}");
+          boot.post = String(" System");
+          boot.len = boot.pre.Length() + boot.name.Length() + boot.post.Length();
           boot.shown = 0;
-          boot.sprite = Sprite();
-          boot.sprite.SetZ(10);
+          boot.sprite.pre = Sprite();
+          boot.sprite.name = Sprite();
+          boot.sprite.post = Sprite();
+          boot.sprite.pre.SetZ(10);
+          boot.sprite.name.SetZ(10);
+          boot.sprite.post.SetZ(10);
+
+          fun typed(text, start) {
+            n = boot.shown - start;
+            if (n < 0) n = 0;
+            if (n > text.Length()) n = text.Length();
+            return text.SubString(0, n);
+          }
+
+          fun place(sprite, text, r, g, b, x, y) {
+            if (text == "") {
+              sprite.SetOpacity(0);
+              return 0;
+            }
+            image = Image.Text(text, r, g, b, 1, boot.font);
+            sprite.SetImage(image);
+            sprite.SetOpacity(1);
+            sprite.SetX(x);
+            sprite.SetY(y);
+            return image.GetWidth();
+          }
 
           fun typing_callback() {
             refresh_callback();
@@ -31,10 +58,22 @@ let
             cursor = "_";
             if (boot.shown == boot.len && Math.Int(progress / 25) % 2 == 1)
               cursor = " ";
-            boot.image = Image.Text(boot.text.SubString(0, boot.shown) + cursor, 0.753, 0.792, 0.961, 1, "DejaVu Sans Mono 16");
-            boot.sprite.SetImage(boot.image);
-            boot.sprite.SetX(screen.half.w - boot.image.GetWidth() / 2);
-            boot.sprite.SetY(screen.half.h + flyingman_image[0].GetHeight() / 2 + 24);
+            pre = typed(boot.pre, 0);
+            name = typed(boot.name, boot.pre.Length());
+            post = typed(boot.post, boot.pre.Length() + boot.name.Length());
+            if (boot.shown < boot.pre.Length())
+              pre = pre + cursor;
+            else if (boot.shown < boot.pre.Length() + boot.name.Length())
+              name = name + cursor;
+            else
+              post = post + cursor;
+            glyph = Image.Text("M", 1, 1, 1, 1, boot.font).GetWidth();
+            total = (pre.Length() + name.Length() + post.Length()) * glyph;
+            x = screen.half.w - total / 2;
+            y = screen.half.h + flyingman_image[0].GetHeight() / 2 + 24;
+            x = x + place(boot.sprite.pre, pre, 0.753, 0.792, 0.961, x, y);
+            x = x + place(boot.sprite.name, name, 1.0, 0.620, 0.392, x, y);
+            place(boot.sprite.post, post, 0.753, 0.792, 0.961, x, y);
           }
           Plymouth.SetRefreshFunction(typing_callback);
           EOF

@@ -82,9 +82,7 @@ let
       fg_color = "#7dcfff"
       bg_color = "#1f2335"
       border_color = "#16161e"
-      text_color = "#16161e"
-      font = "DejaVu Sans Mono Regular 16"
-      text = "@TIMEOUT_NOTIFICATION_SHORT@"
+      show_text = false
     }
 
     + label { left = 0 top = 90% width = 100% align = "center" color = "#565f89" font = "DejaVu Sans Mono Regular 16" text = "↑↓ cycle   ⏎ jack in   e tamper   c raw shell" }
