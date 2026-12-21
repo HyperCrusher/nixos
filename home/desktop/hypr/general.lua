@@ -52,6 +52,7 @@ hl.config({
 	},
 
 	misc = { disable_hyprland_logo = true, background_color = "rgb(16161e)" },
+	render = { cm_auto_hdr = 0 },
 	animations = { enabled = false },
 	cursor = { no_warps = true },
 	ecosystem = { no_update_news = true, no_donation_nag = true },
