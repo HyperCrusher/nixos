@@ -1,8 +1,55 @@
-{ ... }:
+{ pkgs, machine, ... }:
 
+let
+  bg = "#16161e";
+  fg = "#c0caf5";
+  rings =
+    (pkgs.adi1090x-plymouth-themes.override { selected_themes = [ "rings" ]; }).overrideAttrs
+      (old: {
+        nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.imagemagick ];
+        postInstall = ''
+          theme=$out/share/plymouth/themes/rings
+          for f in $theme/*.png; do
+            magick "$f" -colorspace gray +level-colors '${bg},${fg}' "$f"
+          done
+          sed -i \
+            -e 's/Image.Text(\(.*\), 1, 1, 1)/Image.Text(\1, 0.753, 0.792, 0.961)/' \
+            -e '1i Window.SetBackgroundTopColor(0.086, 0.086, 0.118);' \
+            -e '1i Window.SetBackgroundBottomColor(0.086, 0.086, 0.118);' \
+            $theme/rings.script
+          cat >> $theme/rings.script <<'EOF'
+
+          boot.text = "Booting the ${machine} System";
+          boot.len = boot.text.Length();
+          boot.shown = 0;
+          boot.sprite = Sprite();
+          boot.sprite.SetZ(10);
+
+          fun typing_callback() {
+            refresh_callback();
+            if (progress % 3 == 0 && boot.shown < boot.len)
+              boot.shown++;
+            cursor = "_";
+            if (boot.shown == boot.len && Math.Int(progress / 25) % 2 == 1)
+              cursor = " ";
+            boot.image = Image.Text(boot.text.SubString(0, boot.shown) + cursor, 0.753, 0.792, 0.961, 1, "DejaVu Sans Mono 16");
+            boot.sprite.SetImage(boot.image);
+            boot.sprite.SetX(screen.half.w - boot.image.GetWidth() / 2);
+            boot.sprite.SetY(screen.half.h + flyingman_image[0].GetHeight() / 2 + 24);
+          }
+          Plymouth.SetRefreshFunction(typing_callback);
+          EOF
+        '';
+      });
+in
 {
   boot = {
-    plymouth.enable = true;
+    plymouth = {
+      enable = true;
+      theme = "rings";
+      themePackages = [ rings ];
+      font = "${pkgs.dejavu_fonts}/share/fonts/truetype/DejaVuSansMono.ttf";
+    };
     consoleLogLevel = 3;
     kernelParams = [
       "quiet"
