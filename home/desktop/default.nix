@@ -3,6 +3,7 @@
 {
   imports = [
     ./hyprland.nix
+    ./brave.nix
   ];
 
   xdg.configFile = {
@@ -38,15 +39,15 @@
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
-      "x-scheme-handler/http" = "brave-browser.desktop";
-      "x-scheme-handler/https" = "brave-browser.desktop";
-      "text/html" = "brave-browser.desktop";
-      "application/pdf" = "brave-browser.desktop";
-      "image/png" = "brave-browser.desktop";
-      "image/jpeg" = "brave-browser.desktop";
-      "image/gif" = "brave-browser.desktop";
-      "image/webp" = "brave-browser.desktop";
-      "image/svg+xml" = "brave-browser.desktop";
+      "x-scheme-handler/http" = "brave-origin.desktop";
+      "x-scheme-handler/https" = "brave-origin.desktop";
+      "text/html" = "brave-origin.desktop";
+      "application/pdf" = "brave-origin.desktop";
+      "image/png" = "brave-origin.desktop";
+      "image/jpeg" = "brave-origin.desktop";
+      "image/gif" = "brave-origin.desktop";
+      "image/webp" = "brave-origin.desktop";
+      "image/svg+xml" = "brave-origin.desktop";
       "inode/directory" = "thunar.desktop";
       "text/plain" = "emacs.desktop";
       "video/mp4" = "mpv.desktop";
