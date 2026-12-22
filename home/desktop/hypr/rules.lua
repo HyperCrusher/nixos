@@ -105,3 +105,9 @@ hl.window_rule({
 	border_size = 0,
 	rounding = 12,
 })
+
+hl.window_rule({
+	name = "protonVpnHidden",
+	match = { class = "^(proton\\.vpn\\.app\\.gtk)$" },
+	workspace = "special:vpn silent",
+})
