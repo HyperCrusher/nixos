@@ -11,6 +11,7 @@
       alwaysEnsure = true;
       extraEmacsPackages = epkgs: [
         epkgs.vterm
+        epkgs.jinx
         (epkgs.treesit-grammars.with-grammars (g: [
           g.tree-sitter-bash
           g.tree-sitter-c
@@ -52,5 +53,8 @@
     nixd
     nixfmt
     shfmt
+    hunspellDicts.en_US
   ];
+
+  environment.sessionVariables.DICPATH = "/run/current-system/sw/share/hunspell";
 }
