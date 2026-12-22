@@ -94,3 +94,14 @@ hl.window_rule({
 	match = { class = "^(steam_app_\\d+)$" },
 	immediate = true,
 })
+
+hl.window_rule({
+	name = "unlockSecrets",
+	match = { class = "^(yad)$", title = "^(unlock-secrets)$" },
+	float = true,
+	center = true,
+	pin = true,
+	dim_around = true,
+	border_size = 0,
+	rounding = 12,
+})
