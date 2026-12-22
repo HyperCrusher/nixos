@@ -2,9 +2,9 @@
 
 let
   claude-desktop =
-    inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop.override
+    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop.override
       {
-        nodePackages.asar = pkgs.asar;
+        commandLineArgs = "--password-store=gnome-libsecret";
       };
 in
 {
@@ -13,8 +13,6 @@ in
     proton-vpn
     whois
     claude-desktop
-    nodejs
-    uv
   ];
 
   programs.gnupg.agent.enable = true;
