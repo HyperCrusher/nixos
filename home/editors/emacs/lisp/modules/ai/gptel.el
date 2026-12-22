@@ -1,6 +1,9 @@
 ;;; -*- lexical-binding: t; -*-
 
-(require 'ai-shared)
+(require 'auth-source)
+
+(defun ai-deepseek-key ()
+  (auth-source-pick-first-password :host "api.deepseek.com" :user "apikey"))
 
 (defvar ai-lite-backend nil)
 (defvar ai-flash-backend nil)
@@ -172,7 +175,7 @@ Interactively, choose from `ai-prompts'."
   (require 'gptel)
   (unless ai-lite-backend
     (let ((key (or (ai-deepseek-key)
-                   (user-error "No DeepSeek key in ~/.authinfo or DEEPSEEK_API_KEY"))))
+                   (user-error "No DeepSeek key in ~/.authinfo"))))
       (setq ai-lite-backend
             (gptel-make-deepseek "Lite"
               :key key
