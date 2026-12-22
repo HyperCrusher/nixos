@@ -1,23 +1,27 @@
 ;;; -*- lexical-binding: t; -*-
+(defun eglot-ensure-if-available ()
+  (require 'eglot)
+  (when-let* ((contact (and buffer-file-name
+                            (ignore-errors (nth 3 (eglot--guess-contact)))))
+              (program (car-safe contact)))
+    (when (or (not (stringp program)) (executable-find program))
+      (eglot-ensure))))
 
-(use-package lsp-bridge
-  :straight '(lsp-bridge :type git :host github :repo "manateelazycat/lsp-bridge"
-                         :files (:defaults "*.el" "*.py" "acm" "core" "langserver" "multiserver" "resources")
-                         :build (:not compile))
-  :init
-  (global-lsp-bridge-mode)
+(use-package eglot
+  :straight (:type built-in)
+  :hook (prog-mode . eglot-ensure-if-available)
   :config
-  (setq lsp-bridge-python-command
-        (expand-file-name "~/.emacs.d/lsp-bridge-venv/bin/python")
-        lsp-bridge-complete-manually t
-        lsp-bridge-enable-diagnostics nil
-        lsp-bridge-enable-hover-diagnostic nil
-        lsp-bridge-enable-signature-help nil
-        lsp-bridge-enable-document-highlight nil
-        lsp-bridge-enable-inlay-hint nil
-        lsp-bridge-enable-code-action nil
-        lsp-bridge-enable-format nil
-        lsp-bridge-enable-hover t))
+  (setq eglot-autoshutdown t
+        eglot-events-buffer-config '(:size 0)
+        eglot-ignored-server-capabilities
+        '(:inlayHintProvider
+          :documentHighlightProvider
+          :codeActionProvider
+          :documentFormattingProvider
+          :documentRangeFormattingProvider
+          :signatureHelpProvider))
+  (add-to-list 'eglot-server-programs '(nix-ts-mode . ("nixd")))
+  (setq eldoc-echo-area-use-multiline-p nil))
 
 (use-package apheleia
   :init

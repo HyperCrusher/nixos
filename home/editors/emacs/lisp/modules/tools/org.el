@@ -56,11 +56,6 @@
   :hook (org-mode . org-auto-tangle-mode)
   :config (setq org-auto-tangle-default t))
 
-(use-package ob-nix :defer t)
-(use-package ob-go :defer t)
-(use-package ob-kotlin :defer t)
-(use-package ob-rust :defer t)
-(use-package ob-typescript :defer t)
 
 (with-eval-after-load 'org
   (org-babel-do-load-languages
@@ -70,9 +65,5 @@
      (shell . t)
      (js . t)
      (C . t)
-     (lua . t)
-     (nix . t)
-     (go . t)
-     (kotlin . t)
-     (rust . t)
-     (typescript . t))))
+     (lua . t)))
+  (add-to-list 'org-src-lang-modes '("nix" . nix-ts)))

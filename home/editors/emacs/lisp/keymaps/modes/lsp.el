@@ -1,9 +1,8 @@
 ;;; -*- lexical-binding: t; -*-
 (defun smart-rename ()
   (interactive)
-  (if (and (boundp 'lsp-bridge-mode) lsp-bridge-mode
-           (fboundp 'lsp-bridge-rename))
-      (call-interactively #'lsp-bridge-rename)
+  (if (and (fboundp 'eglot-managed-p) (eglot-managed-p))
+      (call-interactively #'eglot-rename)
     (let* ((symbol (thing-at-point 'symbol t))
            (new-name (read-string (format "Rename '%s' to: " symbol) symbol)))
       (when (and symbol new-name (not (string= symbol new-name)))
@@ -12,23 +11,19 @@
             (goto-char (point-min))
             (perform-replace search-regexp new-name nil t nil)))))))
 
-(with-eval-after-load 'lsp-bridge
-  (general-create-definer native-leader
-    :prefix "g")
-  (native-leader
-    :states '(normal visual)
-    "d" (lambda ()
-          (interactive)
-          (evil-set-jump)
-          (if (and (fboundp 'eglot-managed-p) (eglot-managed-p))
-              (call-interactively #'xref-find-definitions)
-            (lsp-bridge-find-def)))
-    "k" (lambda ()
-          (interactive)
-          (if (and (fboundp 'eglot-managed-p) (eglot-managed-p))
-              (eldoc-doc-buffer t)
-            (lsp-bridge-popup-documentation)))
-    "f" #'apheleia-format-buffer))
+(general-create-definer native-leader
+  :prefix "g")
+
+(native-leader
+  :states '(normal visual)
+  "d" (lambda ()
+        (interactive)
+        (evil-set-jump)
+        (call-interactively #'xref-find-definitions))
+  "k" (lambda ()
+        (interactive)
+        (eldoc-doc-buffer t))
+  "f" #'apheleia-format-buffer)
 
 (with-eval-after-load 'evil
   (define-key evil-motion-state-map (kbd "K") nil)

@@ -16,10 +16,6 @@
 (use-package nix-ts-mode
   :mode "\\.nix\\'")
 
-(use-package eglot
-  :straight (:type built-in)
-  :hook (nix-ts-mode . eglot-ensure))
-
 (use-package fasm-mode :mode ("\\.asm\\'" . fasm-mode))
 
 (use-package glsl-mode

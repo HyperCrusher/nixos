@@ -26,19 +26,15 @@
 (setq save-place-file (expand-file-name "places" user-cache-directory))
 (setq transient-history-file (expand-file-name "transient/history.el" user-cache-directory))
 (setq dirvish-cache-dir (expand-file-name "dirvish/" user-cache-directory))
-(setq lsp-session-file (expand-file-name "lsp-session" user-cache-directory))
-(setq lsp-server-install-dir (expand-file-name "lsp" user-cache-directory))
 (setq tramp-persistency-file-name (expand-file-name "tramp" user-cache-directory))
 (setq undo-fu-session-directory (expand-file-name "undo" user-cache-directory))
 (setq eshell-directory-name (expand-file-name "eshell" user-cache-directory))
 (setq url-cache-directory (expand-file-name "url" user-cache-directory))
 (setq project-list-file (expand-file-name "projects" user-cache-directory))
 (setq package-user-dir (expand-file-name "packages" user-cache-directory))
-(setq projectile-cache-file (expand-file-name "projectile/cache" user-cache-directory))
-(setq projectile-known-projects-file (expand-file-name "projectile/projects" user-cache-directory))
 
 ;;; Create Cache Directories
-(dolist (dir '("lsp" "undo" "eshell" "url" "transient" "dirvish" "projectile"))
+(dolist (dir '("undo" "eshell" "url" "transient" "dirvish"))
   (make-directory (expand-file-name dir user-cache-directory) t))
 
 ;;; UI Cleanup
@@ -50,6 +46,3 @@
 ;;; Performance Optimizations
 (setq cache-long-scans t)
 (setq inhibit-compacting-font-caches t)
-
-;;; LSP Performance
-(setenv "LSP_USE_PLISTS" "true")

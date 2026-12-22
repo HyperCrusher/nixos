@@ -42,11 +42,11 @@
     (format "%d:%s %s" hour min am-pm)))
 
 (defface ml-git-face
-  '((t (:foreground "green" :weight normal)))
+  '((t (:inherit success :weight normal)))
   "Face for Git branch indicator when a branch exists.")
 
 (defface ml-git-none-face
-  '((t (:foreground "gray50")))
+  '((t (:inherit shadow)))
   "Face for Git branch indicator when no branch exists.")
 
 (defface ml-buffer-face
@@ -54,35 +54,35 @@
   "Face for buffer name in mode line when buffer is unmodified.")
 
 (defface ml-buffer-modified-face
-  '((t (:inherit mode-line-buffer-id :foreground "orange red")))
+  '((t (:inherit (error mode-line-buffer-id))))
   "Face for buffer name in mode line when buffer has unsaved changes.")
 
 (defface ml-readonly-face
-  '((t (:foreground "orange" :weight normal)))
+  '((t (:inherit warning :weight normal)))
   "Face for read-only indicator in mode line.")
 
-(defface ml-flycheck-error-face
-  '((t (:foreground "red")))
-  "Face for flycheck error count in mode line.")
+(defface ml-flymake-error-face
+  '((t (:inherit error)))
+  "Face for flymake error count in mode line.")
 
-(defface ml-flycheck-warning-face
-  '((t (:foreground "orange")))
-  "Face for flycheck warning count in mode line.")
+(defface ml-flymake-warning-face
+  '((t (:inherit warning)))
+  "Face for flymake warning count in mode line.")
 
-(defface ml-flycheck-default-face
-  '((t (:foreground "gray60")))
-  "Face for flycheck counts when zero in mode line.")
+(defface ml-flymake-default-face
+  '((t (:inherit shadow)))
+  "Face for flymake counts when zero in mode line.")
 
 (defface ml-word-count-face
-  '((t (:foreground "cyan")))
+  '((t (:inherit font-lock-type-face)))
   "Face for word count in mode line.")
 
 (defface ml-major-mode-face
-  '((t (:foreground "medium sea green")))
+  '((t (:inherit font-lock-string-face)))
   "Face for major mode indicator in mode line.")
 
 (defface ml-time-face
-  '((t (:foreground "gray70")))
+  '((t (:inherit shadow)))
   "Face for time display in mode line.")
 
 ;; Git indicator
@@ -94,10 +94,8 @@
                        vc-mode)))
                 (propertize (format " %s " branch-name)
                             'face 'ml-git-face))
-            (if-let ((proj-root
-                      (and (fboundp 'projectile-project-root)
-                           (projectile-project-root))))
-                (propertize (format " %s " (projectile-project-name proj-root))
+            (if-let ((proj (project-current)))
+                (propertize (format " %s " (project-name proj))
                             'face 'ml-git-face)
               (propertize " NONE " 'face 'ml-git-none-face))))
   "Show VCS branch or, if no VCS, project name in the mode line.")
@@ -118,30 +116,31 @@
   "Read-only status indicator.")
 
 ;; Flycheck indicators
-(defvar ml-flycheck
-  '(:eval (let ((counts (ml-flycheck-counts)))
+(defvar ml-flymake
+  '(:eval (let ((counts (ml-flymake-counts)))
             (if (not (string= counts ""))
                 (format "%s%s"
                         ml-element-spacing
                         counts)
               "")))
-  "Flycheck errors/warnings.")
+  "Flymake errors/warnings.")
 
-(defun ml-flycheck-counts ()
-  "Get flycheck error/warning counts for current buffer only."
-  (if (and (derived-mode-p 'prog-mode) (boundp 'flycheck-mode) flycheck-mode)
+(defun ml-flymake-counts ()
+  "Get flymake error/warning counts for current buffer only."
+  (if (and (derived-mode-p 'prog-mode) (bound-and-true-p flymake-mode))
       (let ((error-count 0)
             (warning-count 0))
-        (when (boundp 'flycheck-current-errors)
-          (dolist (err flycheck-current-errors)
-            (pcase (flycheck-error-level err)
-              ('error (setq error-count (1+ error-count)))
-              ('warning (setq warning-count (1+ warning-count))))))
+        (dolist (diag (flymake-diagnostics))
+          (let ((severity (flymake--severity (flymake-diagnostic-type diag))))
+            (cond ((>= severity (flymake--severity :error))
+                   (setq error-count (1+ error-count)))
+                  ((>= severity (flymake--severity :warning))
+                   (setq warning-count (1+ warning-count))))))
         (format "%s%s"
                 (propertize (format "%s %d%s" ml-element-spacing error-count ml-element-spacing)
-                            'face 'ml-flycheck-error-face)
+                            'face 'ml-flymake-error-face)
                 (propertize (format " %d%s" warning-count ml-element-spacing)
-                            'face 'ml-flycheck-warning-face)))
+                            'face 'ml-flymake-warning-face)))
     ""))
 
 ;; Word count
@@ -177,7 +176,7 @@
         " "
         ml-buffer
         ml-readonly
-        ml-flycheck
+        ml-flymake
         ml-section-spacing)
   "Left side components for standard mode line.")
 
