@@ -3,18 +3,16 @@
   :init
   (vertico-mode))
 
+(use-package savehist
+  :straight (:type built-in)
+  :init
+  (savehist-mode))
 
 (use-package consult
   :config
   (setq xref-show-xrefs-function #'consult-xref
         xref-show-definitions-function #'consult-xref
         consult-ripgrep-args (concat consult-ripgrep-args " --hidden -g !.git")))
-
-(use-package embark
-  :after (embark-consult))
-
-(use-package embark-consult
-  :after (consult))
 
 (use-package marginalia
   :init

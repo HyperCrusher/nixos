@@ -78,10 +78,6 @@
     (setq-local indent-line-function 'treesit-indent)
     (treesit-major-mode-setup)))
 
-(defun compile-dotnet-run ()
-  (interactive)
-  (compile "dotnet run"))
-
 (setq major-mode-remap-alist
       '((c-mode              . c-ts-mode)
         (c++-mode            . c++-ts-mode)
@@ -105,8 +101,7 @@
 
 (mapc (lambda (pair)
         (add-to-list 'auto-mode-alist pair))
-      '(("\\.ai\\'" . org-mode)
-        ("\\.cs\\'" . csharp-ts-mode)
+      '(("\\.cs\\'" . csharp-ts-mode)
         ("\\.frag\\'" . glsl-ts-mode)
         ("\\.glsl\\'" . glsl-ts-mode)
         ("\\.hlsl\\'" . hlsl-ts-mode)
@@ -118,9 +113,3 @@
         ("\\.zig\\'" . zig-ts-mode)
         ("/\\.gnupg/.*\\.conf\\'" . gpg-config-ts-mode)
         ("/\\.ssh/config\\'" . ssh-config-ts-mode)))
-
-(add-hook 'org-mode-hook
-          (lambda ()
-            (when (and buffer-file-name
-                       (string-match-p "\\.ai\\'" buffer-file-name))
-              (visual-line-mode 1))))

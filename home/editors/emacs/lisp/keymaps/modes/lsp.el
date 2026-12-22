@@ -20,6 +20,7 @@
         (interactive)
         (evil-set-jump)
         (call-interactively #'xref-find-definitions))
+  "r" #'xref-find-references
   "k" (lambda ()
         (interactive)
         (eldoc-doc-buffer t))

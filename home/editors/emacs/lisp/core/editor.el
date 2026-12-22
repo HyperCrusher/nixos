@@ -25,7 +25,7 @@
 (setq-default case-fold-search t)
 
 ;; Better defaults
-(fset 'yes-or-no-p 'y-or-n-p)
+(setq use-short-answers t)
 (setq echo-keystrokes 0.1
       use-dialog-box nil
       visible-bell nil

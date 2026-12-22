@@ -29,6 +29,8 @@ if command -v emacsclient >/dev/null 2>&1; then
   alias vi="nvim"
   alias vim="nvim"
   alias e="emacsclient -n"
+  alias emacs-rebuild="emacsclient -e '(progn (straight-thaw-versions) (straight-rebuild-all) (kill-emacs))' && emacs --daemon"
+  alias emacs-update="emacsclient -e '(progn (straight-pull-all) (straight-rebuild-all) (straight-freeze-versions t) (kill-emacs))' && emacs --daemon"
 fi
 
 if command -v cecli >/dev/null 2>&1; then

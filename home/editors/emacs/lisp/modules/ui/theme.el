@@ -40,7 +40,6 @@
 (add-to-list 'default-frame-alist '(font . "JetBrainsMono NF 13"))
 
 (use-package colorful-mode
-  :ensure t
   :hook (prog-mode text-mode)
   :init
   (setq colorful-allow-mouse-clicks nil
@@ -51,10 +50,3 @@
 
 (use-package rainbow-delimiters
   :hook (prog-mode . rainbow-delimiters-mode))
-
-(use-package highlight-parentheses
-  :commands highlight-parentheses-mode
-  :config
-  (setq highlight-parentheses-colors nil
-        highlight-parentheses-background-colors nil
-        highlight-parentheses-attributes nil))

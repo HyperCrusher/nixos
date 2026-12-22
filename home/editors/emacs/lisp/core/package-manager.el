@@ -1,4 +1,5 @@
 ;;; -*- lexical-binding: t; -*-
+(setq straight-profiles `((nil . ,(expand-file-name "straight.lock.el" user-emacs-directory))))
 (defvar bootstrap-version)
 (let ((bootstrap-file
        (expand-file-name
