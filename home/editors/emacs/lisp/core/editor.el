@@ -20,6 +20,8 @@
 (electric-pair-mode t)
 (show-paren-mode 1)
 (set-display-table-slot standard-display-table 'truncation ?\ )
+(editorconfig-mode 1)
+(repeat-mode 1)
 
 ;; Search behavior
 (setq-default case-fold-search t)

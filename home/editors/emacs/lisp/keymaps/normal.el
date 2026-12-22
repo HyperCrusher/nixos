@@ -21,6 +21,9 @@
  "C-k" 'evil-window-up
  "C-j" 'evil-window-down
  "C-y" 'org-rich-yank
+ "z =" 'jinx-correct
+ "] s" 'jinx-next
+ "[ s" 'jinx-previous
  ":" 'execute-extended-command)
 
 (leader

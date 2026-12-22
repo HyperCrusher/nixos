@@ -1,4 +1,6 @@
 ;;; -*- lexical-binding: t; -*-
+(add-hook 'compilation-filter-hook #'ansi-color-compilation-filter)
+
 (defgroup smart-compile nil
   "Smart compile with per-project command persistence."
   :group 'tools)
