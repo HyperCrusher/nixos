@@ -4,7 +4,5 @@
 elpa/
 eln-cache/
 tree-sitter/
-lsp-bridge-venv/
 tldr/
-projectile-frecency.eld
 gemini-key.txt
