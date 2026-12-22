@@ -46,4 +46,5 @@
   (setf (alist-get 'tsx-ts-mode apheleia-mode-alist) '(prettier))
   (setf (alist-get 'typescript-ts-mode apheleia-mode-alist) '(prettier))
   (setf (alist-get 'wgsl-ts-mode apheleia-mode-alist) '(clang-format))
+  (setf (alist-get 'zig-ts-mode apheleia-mode-alist) '(zig-fmt))
   (add-to-list 'apheleia-mode-alist '(svelte-mode . prettier-svelte)))
