@@ -1,8 +1,4 @@
 ;;; -*- lexical-binding: t; -*-
-(use-package yasnippet
-  :demand t
-  :config
-  (yas-global-mode 1))
 
 (use-package lsp-bridge
   :straight '(lsp-bridge :type git :host github :repo "manateelazycat/lsp-bridge"
@@ -38,6 +34,7 @@
   (setf (alist-get 'js-ts-mode apheleia-mode-alist) '(prettier))
   (setf (alist-get 'json-ts-mode apheleia-mode-alist) '(prettier))
   (setf (alist-get 'kotlin-ts-mode apheleia-mode-alist) '(ktlint))
+  (setf (alist-get 'nix-ts-mode apheleia-mode-alist) '(nixfmt))
   (setf (alist-get 'prettier-svelte apheleia-formatters)
         '("npx" "prettier" "--stdin-filepath" filepath "--parser" "svelte"))
   (setf (alist-get 'python-ts-mode apheleia-mode-alist) '(black))
