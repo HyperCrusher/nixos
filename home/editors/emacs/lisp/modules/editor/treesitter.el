@@ -18,6 +18,10 @@
 
 (use-package fasm-mode :mode ("\\.asm\\'" . fasm-mode))
 
+(use-package asm-mode
+  :straight (:type built-in)
+  :mode "\\.[sS]\\'")
+
 (use-package glsl-mode
   :commands (glsl-mode glsl-ts-mode))
 
@@ -101,7 +105,9 @@
 
 (mapc (lambda (pair)
         (add-to-list 'auto-mode-alist pair))
-      '(("\\.cs\\'" . csharp-ts-mode)
+      '(("CMakeLists\\.txt\\'" . cmake-ts-mode)
+        ("\\.cmake\\'" . cmake-ts-mode)
+        ("\\.cs\\'" . csharp-ts-mode)
         ("\\.frag\\'" . glsl-ts-mode)
         ("\\.glsl\\'" . glsl-ts-mode)
         ("\\.hlsl\\'" . hlsl-ts-mode)
