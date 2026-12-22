@@ -69,24 +69,17 @@
 
 ;; Custom shortcuts, some are vimlike due to my removal of the evil buffer
 (defun nvterm ()
-  "Start a new separate vterbuffer and display it in the current window"
+  "Open an extra vterm in the current window."
   (interactive)
-  (let ((buffer-name (generate-new-buffer-name "*vterm*")))
-    (switch-to-buffer buffer-name)
-    (vterm-mode)))
+  (switch-to-buffer (make-terminal)))
 
 (defun kill-terms ()
-  "Kill all vterm buffers except the original '*vterm*' buffer.
-Returns to the original buffer after killing."
+  "Kill every vterm that no frame owns."
   (interactive)
-  (let ((original-buffer (current-buffer))
-        (original-vterm "*vterm*"))
-    (dolist (buffer (buffer-list))
-      (let ((buffer-name (buffer-name buffer)))
-        (when (and (string-match "\\*vterm\\*<[0-9]+>" buffer-name)
-                   (not (string= buffer-name original-vterm)))
-          (kill-buffer buffer))))
-    (switch-to-buffer original-buffer)))
+  (dolist (buffer (buffer-list))
+    (when (and (with-current-buffer buffer (derived-mode-p 'vterm-mode))
+               (not (frame-vterm-p buffer)))
+      (kill-buffer buffer))))
 
 (defun qa ()
   "Quit."

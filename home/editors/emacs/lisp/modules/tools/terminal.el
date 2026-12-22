@@ -31,31 +31,54 @@
                (window-height . 0.3)))
 
 (defun make-terminal ()
-  "Return the main vterm buffer, creating it if necessary."
+  "Create and return a fresh vterm buffer."
   (require 'vterm)
-  (let ((buffer (get-buffer-create "*vterm*")))
+  (let ((buffer (get-buffer-create (generate-new-buffer-name "*vterm*"))))
     (with-current-buffer buffer
-      (unless (derived-mode-p 'vterm-mode)
-        (vterm-mode)))
+      (vterm-mode))
     buffer))
 
+(defun frame-vterm (&optional frame)
+  "Return the vterm buffer owned by FRAME, creating one if needed."
+  (let* ((frame (or frame (selected-frame)))
+         (buffer (frame-parameter frame 'vterm-buffer)))
+    (unless (and (buffer-live-p buffer) (get-buffer-process buffer))
+      (setq buffer (make-terminal))
+      (set-frame-parameter frame 'vterm-buffer buffer))
+    buffer))
+
+(defun frame-vterm-p (buffer)
+  "Return non-nil if BUFFER is some frame's vterm."
+  (seq-some (lambda (frame) (eq (frame-parameter frame 'vterm-buffer) buffer))
+            (frame-list)))
+
 (defun setup-term ()
-  "Return an initial vterm buffer for startup."
-  (let ((buffer (make-terminal)))
+  "Return this frame's vterm buffer in insert state."
+  (let ((buffer (frame-vterm)))
     (with-current-buffer buffer
       (when (fboundp 'evil-insert-state)
         (evil-insert-state)))
     buffer))
+
+(defun kill-frame-vterm (frame)
+  "Kill FRAME's vterm unless a job is still running in it."
+  (let* ((buffer (frame-parameter frame 'vterm-buffer))
+         (proc (and (buffer-live-p buffer) (get-buffer-process buffer))))
+    (when (and buffer (buffer-live-p buffer)
+               (or (not proc) (not (process-running-child-p proc))))
+      (kill-buffer buffer))))
 
 (if (daemonp)
     (progn
       (add-hook 'after-make-frame-functions
                 (lambda (frame)
                   (when (eq (frame-parameter frame 'client) nil)
-                    (switch-to-buffer (setup-term))))
+                    (with-selected-frame frame
+                      (switch-to-buffer (setup-term)))))
                 t)
       (add-hook 'server-after-make-frame-hook
-                (lambda () (switch-to-buffer (setup-term)))))
+                (lambda () (switch-to-buffer (setup-term))))
+      (add-hook 'delete-frame-functions #'kill-frame-vterm))
   (setq initial-buffer-choice #'setup-term))
 
 ;; Optional: explicit compile-in-vterm command
@@ -79,17 +102,12 @@
         (if (fboundp 'vterm-toggle)
             (vterm-toggle)
           (switch-to-prev-buffer))
-      (let* ((dir (expand-file-name (or dir default-directory)))
-             (buffer (get-buffer "*vterm*")))
-        (if (and buffer (get-buffer-process buffer))
-            (progn
-              (with-current-buffer buffer
-                (setq default-directory dir))
-              (pop-to-buffer buffer)
-              (with-current-buffer buffer
-                (vterm-send-string
-                 (concat "builtin cd " (shell-quote-argument dir)
-                         " && clear"))
-                (vterm-send-return)))
-          (let ((default-directory dir))
-            (vterm)))))))
+      (let ((dir (expand-file-name (or dir default-directory)))
+            (buffer (frame-vterm)))
+        (with-current-buffer buffer
+          (setq default-directory dir))
+        (pop-to-buffer buffer)
+        (with-current-buffer buffer
+          (vterm-send-string
+           (concat "builtin cd " (shell-quote-argument dir) " && clear"))
+          (vterm-send-return))))))
