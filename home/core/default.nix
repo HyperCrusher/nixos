@@ -3,6 +3,7 @@
 {
   imports = [
     ./zsh
+    ./sops.nix
     ../editors
   ];
 

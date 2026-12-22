@@ -172,8 +172,7 @@ Interactively, choose from `ai-prompts'."
   (require 'gptel)
   (unless ai-lite-backend
     (let ((key (or (ai-deepseek-key)
-                   (user-error "DEEPSEEK_API_KEY not found in %s or environment"
-                               ai-env-file))))
+                   (user-error "No DeepSeek key in ~/.authinfo or DEEPSEEK_API_KEY"))))
       (setq ai-lite-backend
             (gptel-make-deepseek "Lite"
               :key key
