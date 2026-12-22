@@ -636,11 +636,11 @@
     "nix-secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1797915521,
-        "narHash": "sha256-lN9A/F8QApuflHxYLgk+DD7d/kj33jOLuCIT8TH4pBg=",
+        "lastModified": 1797921818,
+        "narHash": "sha256-eO4OLXFEBTvK6VdGIe4Dyczbgk2uM4eBR8d4gBmqS40=",
         "ref": "refs/heads/master",
-        "rev": "cd661fafb82b76b49be413650a58eedb2634a8f4",
-        "revCount": 1,
+        "rev": "36cba0030f1985bb20aebfeeaeb4f7dc8a5e4437",
+        "revCount": 4,
         "type": "git",
         "url": "ssh://git@github.com/HyperCrusher/nix-secrets.git"
       },
