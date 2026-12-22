@@ -1,4 +1,4 @@
-local mainMonitor = "DP-3"
+local mainMonitor = "desc:AOC Q27G3G3R3 QOWPAJA000746"
 
 local function after(ms, fn)
 	hl.timer(fn, { timeout = ms, type = "oneshot" })
