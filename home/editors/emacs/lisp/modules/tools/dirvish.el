@@ -1,7 +1,6 @@
 ;;; -*- lexical-binding: t; -*-
 (use-package dired-ranger)
-(use-package nerd-icons
-  :ensure t)
+(use-package nerd-icons)
 
 (require 'dired-x)
 

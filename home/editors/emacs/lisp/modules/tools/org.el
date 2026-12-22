@@ -21,19 +21,13 @@
 
 (use-package textui
   :straight (:host github :repo "yibie/textui"
-                   :build (:not compile native-compile))
-  :defer t)
+                   :build (:not compile native-compile)))
 
 (use-package org-table-widget
   :straight (:host github :repo "yibie/org-table-widget"
-                   :build (:not compile native-compile))
-  :defer t)
+                   :build (:not compile native-compile)))
 
-(add-hook 'org-mode-hook
-          (lambda ()
-            (require 'textui)
-            (require 'org-table-widget)
-            (org-table-widget-mode)))
+(add-hook 'org-mode-hook #'org-table-widget-mode)
 
 (use-package org-table-sticky-header
   :hook (org-mode . org-table-sticky-header-mode))
@@ -51,10 +45,6 @@
 (use-package org-download
   :commands (org-download-clipboard org-download-yank)
   :config (setq-default org-download-image-dir "~/Org/assets/images"))
-
-(use-package org-auto-tangle
-  :hook (org-mode . org-auto-tangle-mode)
-  :config (setq org-auto-tangle-default t))
 
 
 (with-eval-after-load 'org

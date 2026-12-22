@@ -1,6 +1,5 @@
 ;;; -*- lexical-binding: t; -*-
 ;;; Early Init Performance
-(setq gc-cons-threshold (* 256 1024 1024)) ; 256MB for startup
 (setq process-adaptive-read-buffering nil)
 (setq read-process-output-max (* 1024 1024)) ; 1mb
 
@@ -31,6 +30,7 @@
 (setq eshell-directory-name (expand-file-name "eshell" user-cache-directory))
 (setq url-cache-directory (expand-file-name "url" user-cache-directory))
 (setq project-list-file (expand-file-name "projects" user-cache-directory))
+(setq savehist-file (expand-file-name "history" user-cache-directory))
 (setq package-user-dir (expand-file-name "packages" user-cache-directory))
 
 ;;; Create Cache Directories

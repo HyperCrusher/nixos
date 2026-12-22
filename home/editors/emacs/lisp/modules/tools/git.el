@@ -20,11 +20,10 @@
   :demand t
   :config
   (setq git-gutter:update-interval 0.02
-        git-gutter:window-width 1)
-  (custom-set-variables
-   '(git-gutter:modified-sign "┃")
-   '(git-gutter:added-sign "┃")
-   '(git-gutter:deleted-sign "┆"))
+        git-gutter:window-width 1
+        git-gutter:modified-sign "┃"
+        git-gutter:added-sign "┃"
+        git-gutter:deleted-sign "┆")
   (global-git-gutter-mode 1))
 
 (use-package transient-posframe

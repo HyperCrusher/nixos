@@ -1,5 +1,5 @@
 ;;; -*- lexical-binding: t; -*-
-(defvar my/org-special-checkbox-alist
+(defvar org-special-checkbox-alist
   '((">" "" org-checkbox-cancelled-face)
     ("i" "" org-checkbox-info-face)
     ("!" "" org-checkbox-urgent-face)
@@ -18,7 +18,7 @@
     (let ((rules
            `(("^\\s-*\\([-+*][ \t]+\\)\\[[^]]*\\]"
               (1 '(face nil display "") prepend)))))
-      (dolist (item my/org-special-checkbox-alist)
+      (dolist (item org-special-checkbox-alist)
         (let ((char (nth 0 item))
               (icon (nth 1 item))
               (face (nth 2 item)))

@@ -18,9 +18,6 @@
 (load (expand-file-name "lisp/keymaps/base.el" user-emacs-directory))
 (load-directory "lisp/keymaps")
 
-;; Run post-init steps
-(load (expand-file-name "lisp/post-init.el" user-emacs-directory))
-
 ;; Load custom settings saved by Emacs
 (when (and (boundp 'custom-file)
            (file-exists-p custom-file))

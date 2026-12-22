@@ -1,5 +1,5 @@
 ;;; -*- lexical-binding: t; -*-
-(defun hyper/insert-block (type &optional extra-meta)
+(defun org-insert-block (type &optional extra-meta)
   (interactive (list (read-string "Block type: ")))
   (if (use-region-p)
       (let ((beg (region-beginning))
@@ -17,19 +17,19 @@
       (when (featurep 'evil) (evil-insert-state))))
   (org-mode-restart))
 
-(defun hyper/insert-src-block ()
+(defun org-insert-src-block ()
   (interactive)
   (let* ((lang (read-string "Language: "))
          (tangle (completing-read "Tangle? " '("yes" "no")))
          (tangle-file (when (string= tangle "yes") (read-string "Tangle to file: ")))
          (meta (concat " " lang (when tangle-file (format " :tangle %s" tangle-file)))))
-    (hyper/insert-block "src" meta)))
+    (org-insert-block "src" meta)))
 
-(defun hyper/insert-quote ()   (interactive) (hyper/insert-block "quote"))
-(defun hyper/insert-comment () (interactive) (hyper/insert-block "comment"))
-(defun hyper/insert-example () (interactive) (hyper/insert-block "example"))
+(defun org-insert-quote ()   (interactive) (org-insert-block "quote"))
+(defun org-insert-comment () (interactive) (org-insert-block "comment"))
+(defun org-insert-example () (interactive) (org-insert-block "example"))
 
-(defun hyper/insert-inline ()
+(defun org-insert-inline ()
   (interactive)
   (if (use-region-p)
       (let ((beg (region-beginning))
@@ -44,7 +44,7 @@
       (when (featurep 'evil) (evil-insert-state))))
   (org-mode-restart))
 
-(defun hyper/remove-block ()
+(defun org-remove-block ()
   (interactive)
   (save-excursion
     (let ((case-fold-search t)
@@ -61,7 +61,7 @@
               (message "No matching end tag found.")))
         (message "Not inside an org block.")))))
 
-(defun hyper/link-file ()
+(defun org-link-file ()
   (interactive)
   (let* ((file (read-file-name "File: "))
          (default-desc (file-name-nondirectory file))
@@ -70,7 +70,7 @@
         (insert (format "[[file:%s][%s]]" file default-desc))
       (insert (format "[[file:%s][%s]]" file desc)))))
 
-(defun hyper/link-site ()
+(defun org-link-site ()
   "Prompt for a URL and insert an org link, auto-prepending https://."
   (interactive)
   (let* ((user-input (read-string "URL: "))
@@ -82,7 +82,7 @@
         (insert (format "[[%s][%s]]" url user-input))
       (insert (format "[[%s][%s]]" url desc)))))
 
-(defun hyper/link-mail ()
+(defun org-link-mail ()
   (interactive)
   (let* ((mail (read-string "Email: "))
          (desc (read-string (format "Description (default %s): " mail))))
@@ -102,12 +102,7 @@
    ((org-in-regexp org-link-any-re 1) (org-open-at-point))
    (t nil)))
 
-(setq org-link-frame-setup
-      '((vm . vm-visit-folder-other-frame)
-        (vm-imap . vm-visit-imap-folder-other-frame)
-        (gnus . org-gnus-no-new-news)
-        (file . find-file) 
-        (wl . wl-other-frame)))
+(setq org-link-frame-setup '((file . find-file)))
 
 (defun org-check ()
   (interactive)
@@ -138,17 +133,17 @@
  :keymaps 'org-mode-map
  :prefix "SPC"
  "u c" 'org-check
- "i q" 'hyper/insert-quote
- "i s" 'hyper/insert-src-block
- "i c" 'hyper/insert-comment
- "i e" 'hyper/insert-example
- "i i" 'hyper/insert-inline
- "i r" 'hyper/remove-block)
+ "i q" 'org-insert-quote
+ "i s" 'org-insert-src-block
+ "i c" 'org-insert-comment
+ "i e" 'org-insert-example
+ "i i" 'org-insert-inline
+ "i r" 'org-remove-block)
 
 (general-define-key
  :states 'normal
  :keymaps 'org-mode-map
  :prefix "SPC"
- "l f" 'hyper/link-file
- "l w" 'hyper/link-site
- "l m" 'hyper/link-mail)
+ "l f" 'org-link-file
+ "l w" 'org-link-site
+ "l m" 'org-link-mail)
