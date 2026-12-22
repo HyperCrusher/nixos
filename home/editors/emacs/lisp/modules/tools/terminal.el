@@ -63,8 +63,8 @@
   "Run COMMAND in a dedicated vterm buffer."
   (interactive (list (compilation-read-command (or compile-command "make -k "))))
   (let ((buffer (get-buffer-create "*vterm-compilation*"))
-        (default-directory (or (and (fboundp 'projectile-project-root)
-                                    (projectile-project-root))
+        (default-directory (or (when-let ((proj (project-current)))
+                                 (project-root proj))
                                default-directory)))
     (pop-to-buffer buffer)
     (with-current-buffer buffer
