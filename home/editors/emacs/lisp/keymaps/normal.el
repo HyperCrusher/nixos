@@ -32,7 +32,7 @@
   "g"  'magit
   "t"  'vterm-cd
   "o"  'only
-  "p"  'consult-projectile-switch-project
+  "p"  'project-switch-project
   "c"  'evil-window-delete
   "v"  'split-window-right
   "f"  'consult-buffer)

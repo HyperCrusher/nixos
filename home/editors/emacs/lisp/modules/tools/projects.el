@@ -1,11 +1,8 @@
 ;;; -*- lexical-binding: t; -*-
-(use-package projectile
+(use-package project
+  :straight (:type built-in)
+  :demand t
   :config
-  (projectile-mode 1)
-  (setq projectile-auto-discover t
-        projectile-enable-caching t
-        projectile-project-search-path '("~/repos/")))
-
-
-(use-package consult-projectile
-  :straight (consult-projectile :type git :host gitlab :repo "OlMon/consult-projectile" :branch "master"))
+  (setq project-switch-commands #'project-find-file
+        project-prompter #'project-prompt-project-name)
+  (project-remember-projects-under "~/Repos"))

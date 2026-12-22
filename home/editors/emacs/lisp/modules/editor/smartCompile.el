@@ -5,11 +5,8 @@
 
 (defun scompile-root ()
   (expand-file-name
-   (or (and (fboundp 'projectile-project-root)
-            (projectile-project-root))
-       (and (fboundp 'project-current)
-            (when-let ((proj (project-current)))
-              (project-root proj)))
+   (or (when-let ((proj (project-current)))
+         (project-root proj))
        default-directory)))
 
 (defun scompile-file (root)
