@@ -26,12 +26,20 @@
                 'display `((space :align-to (- (+ right right-fringe right-margin) 
                                                ,(+ reserve extra-space)))))))
 
+(defvar-local ml-word-count-cache nil
+  "Cons of (BUFFER-CHARS-MODIFIED-TICK . WORD-COUNT-STRING).")
+
 (defun ml-word-count ()
-  "Count the number of words in the current buffer."
+  "Count the number of words in the current buffer, recounting only after edits."
   (if (or (derived-mode-p 'org-mode)
           (derived-mode-p 'markdown-mode))
-      (let ((wc (count-words (point-min) (point-max))))
-        (format "%d word%s" wc (if (= wc 1) "" "s")))
+      (let ((tick (buffer-chars-modified-tick)))
+        (unless (and ml-word-count-cache
+                     (eq (car ml-word-count-cache) tick))
+          (let ((wc (count-words (point-min) (point-max))))
+            (setq ml-word-count-cache
+                  (cons tick (format "%d word%s" wc (if (= wc 1) "" "s"))))))
+        (cdr ml-word-count-cache))
     ""))
 
 (defun ml-format-time ()

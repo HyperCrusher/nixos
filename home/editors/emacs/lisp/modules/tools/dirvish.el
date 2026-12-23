@@ -1,5 +1,6 @@
 ;;; -*- lexical-binding: t; -*-
-(use-package dired-ranger)
+(use-package dired-ranger
+  :commands (dired-ranger-copy dired-ranger-paste dired-ranger-move))
 (use-package nerd-icons)
 
 (require 'dired-x)
