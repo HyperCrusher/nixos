@@ -4,7 +4,9 @@
   :hook ((org-mode . org-indent-mode)
          (org-mode . visual-line-mode))
   :config
-  (setq org-ellipsis " 󱞱"
+  (setq org-directory "~/Org"
+        org-log-done 'time
+        org-ellipsis " 󱞱"
         org-pretty-entities t
         org-confirm-babel-evaluate nil
         org-highest-priority 1

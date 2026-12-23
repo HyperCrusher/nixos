@@ -10,6 +10,7 @@
                   (compilation-shell-minor-mode 1)
                   (centered-cursor-mode -1)))
   :config
+  (setq vterm-timer-delay 0.02)
   (setenv "COLORTERM" "truecolor")
   (define-key vterm-mode-map (kbd "M-n") #'compilation-next-error)
   (define-key vterm-mode-map (kbd "M-p") #'compilation-previous-error)
@@ -23,7 +24,7 @@
 ;; Display vterm popups at the bottom
 (add-to-list 'display-buffer-alist
              '((lambda (buf _)
-                 (when-let ((b (get-buffer buf)))
+                 (when-let* ((b (get-buffer buf)))
                    (with-current-buffer b
                      (derived-mode-p 'vterm-mode))))
                (display-buffer-reuse-window display-buffer-at-bottom)
@@ -86,7 +87,7 @@
   "Run COMMAND in a dedicated vterm buffer."
   (interactive (list (compilation-read-command (or compile-command "make -k "))))
   (let ((buffer (get-buffer-create "*vterm-compilation*"))
-        (default-directory (or (when-let ((proj (project-current)))
+        (default-directory (or (when-let* ((proj (project-current)))
                                  (project-root proj))
                                default-directory)))
     (pop-to-buffer buffer)
