@@ -1,11 +1,6 @@
 ;;; -*- lexical-binding: t; -*-
 (setq treesit-language-source-alist
-      '((gpg-config "https://github.com/tree-sitter-grammars/tree-sitter-gpg-config")
-        (hlsl "https://github.com/tree-sitter-grammars/tree-sitter-hlsl")
-        (ssh-config "https://github.com/tree-sitter-grammars/tree-sitter-ssh-config")))
-
-(setq treesit-load-name-override-list
-      '((gpg-config "libtree-sitter-gpg-config" "tree_sitter_gpg")))
+      '((hlsl "https://github.com/tree-sitter-grammars/tree-sitter-hlsl")))
 
 (defun treesit-install-missing-grammars ()
   (interactive)
@@ -23,16 +18,16 @@
   :mode "\\.[sS]\\'")
 
 (use-package glsl-mode
-  :commands (glsl-mode glsl-ts-mode))
+  :commands glsl-mode)
 
 (use-package haskell-mode
-  :commands (haskell-mode haskell-ts-mode))
+  :commands haskell-mode)
 
 (use-package hyprlang-ts-mode
   :mode ("/hypr/.*\\.conf\\'"))
 
 (use-package kotlin-mode
-  :commands (kotlin-mode kotlin-ts-mode))
+  :commands kotlin-mode)
 
 (use-package markdown-mode
   :commands (markdown-mode))
@@ -47,19 +42,19 @@
   :commands (rust-mode rust-ts-mode))
 
 (use-package svelte-mode
-  :commands (svelte-mode svelte-ts-mode))
+  :commands svelte-mode)
 
 (use-package wgsl-mode
-  :commands (wgsl-mode wgsl-ts-mode))
+  :commands wgsl-mode)
 
 (use-package web-mode
   :commands web-mode)
 
 (use-package yuck-mode
-  :commands (yuck-mode yuck-ts-mode))
+  :commands yuck-mode)
 
 (use-package zig-mode
-  :commands (zig-mode zig-ts-mode))
+  :commands zig-mode)
 
 (use-package slint-mode
   :straight (:host github :repo "nilclass/slint-mode")
@@ -89,13 +84,9 @@
         (csharp-mode         . csharp-ts-mode)
         (css-mode            . css-ts-mode)
         (go-mode             . go-ts-mode)
-        (haskell-mode        . haskell-ts-mode)
         (html-mode           . html-ts-mode)
         (js-mode             . js-ts-mode)
         (js-json-mode        . json-ts-mode)
-        (kotlin-mode         . kotlin-ts-mode)
-        (makefile-mode       . makefile-ts-mode)
-        (makefile-gmake-mode . makefile-ts-mode)
         (python-mode         . python-ts-mode)
         (rust-mode           . rust-ts-mode)
         (sh-mode             . bash-ts-mode)
@@ -108,14 +99,12 @@
       '(("CMakeLists\\.txt\\'" . cmake-ts-mode)
         ("\\.cmake\\'" . cmake-ts-mode)
         ("\\.cs\\'" . csharp-ts-mode)
-        ("\\.frag\\'" . glsl-ts-mode)
-        ("\\.glsl\\'" . glsl-ts-mode)
-        ("\\.hlsl\\'" . hlsl-ts-mode)
+        ("\\.frag\\'" . glsl-mode)
+        ("\\.glsl\\'" . glsl-mode)
+        ("\\.hlsl\\'" . glsl-mode)
         ("\\.slint\\'" . slint-ts-mode)
-        ("\\.svelte\\'" . svelte-ts-mode)
-        ("\\.vert\\'" . glsl-ts-mode)
-        ("\\.wgsl\\'" . wgsl-ts-mode)
-        ("\\.yuck\\'" . yuck-ts-mode)
-        ("\\.zig\\'" . zig-ts-mode)
-        ("/\\.gnupg/.*\\.conf\\'" . gpg-config-ts-mode)
-        ("/\\.ssh/config\\'" . ssh-config-ts-mode)))
+        ("\\.svelte\\'" . svelte-mode)
+        ("\\.vert\\'" . glsl-mode)
+        ("\\.wgsl\\'" . wgsl-mode)
+        ("\\.yuck\\'" . yuck-mode)
+        ("\\.zig\\'" . zig-mode)))

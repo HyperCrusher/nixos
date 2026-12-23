@@ -7,7 +7,7 @@
 
 (defun scompile-root ()
   (expand-file-name
-   (or (when-let ((proj (project-current)))
+   (or (when-let* ((proj (project-current)))
          (project-root proj))
        default-directory)))
 

@@ -102,7 +102,7 @@
                        vc-mode)))
                 (propertize (format " %s " branch-name)
                             'face 'ml-git-face))
-            (if-let ((proj (project-current)))
+            (if-let* ((proj (project-current)))
                 (propertize (format " %s " (project-name proj))
                             'face 'ml-git-face)
               (propertize " NONE " 'face 'ml-git-none-face))))
