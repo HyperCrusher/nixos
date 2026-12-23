@@ -11,6 +11,7 @@
   i18n.extraLocales = [ "ja_JP.UTF-8/UTF-8" ];
 
   programs.zsh.enable = true;
+  programs.zsh.enableCompletion = false;
   users.defaultUserShell = pkgs.zsh;
 
   environment.variables.EDITOR = "nvim";
