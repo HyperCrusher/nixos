@@ -1,8 +1,7 @@
 ;;; -*- lexical-binding: t; -*-
 
-(require 'auth-source)
-
 (defun ai-deepseek-key ()
+  (require 'auth-source)
   (auth-source-pick-first-password :host "api.deepseek.com" :user "apikey"))
 
 (defvar ai-lite-backend nil)
@@ -229,6 +228,7 @@ Interactively, choose from `ai-prompts'."
 
 (use-package gptel
   :straight (gptel :build (:not compile))
+  :commands (gptel gptel-send gptel-menu gptel-add gptel-add-file gptel-rewrite)
   :custom
   (gptel-default-mode 'org-mode)
   (gptel-max-entries 30)
@@ -265,9 +265,34 @@ Interactively, choose from `ai-prompts'."
   (with-eval-after-load 'evil
     (evil-set-initial-state 'gptel-mode 'insert)))
 
+(defvar ai-commit--profile nil
+  "Cons of (BACKEND . MODEL) used for the next gptel-commit request.")
+
+(defun ai-commit--read-profile ()
+  "Prompt for lite/max and set `ai-commit--profile'."
+  (ai-init-backends)
+  (setq ai-commit--profile
+        (pcase (completing-read "AI commit: " '("lite" "max") nil t nil nil "lite")
+          ("lite" (cons ai-lite-backend 'deepseek-v4-flash))
+          ("max"  (cons ai-max-backend  'deepseek-v4-pro)))))
+
+(defun ai-commit ()
+  "Pick lite/max, then generate a commit message from the staged diff."
+  (interactive)
+  (require 'gptel-commit)
+  (ai-commit--read-profile)
+  (call-interactively #'gptel-commit))
+
+(defun ai-commit-rationale ()
+  "Pick lite/max, then write a rationale before generating the commit message."
+  (interactive)
+  (require 'gptel-commit)
+  (ai-commit--read-profile)
+  (call-interactively #'gptel-commit-rationale))
+
 (use-package gptel-commit
   :straight t
-  :after (gptel magit)
+  :after magit
   :init
   (setq gptel-commit-prompt
         "Generate a conventional Git commit message for the current diff.
@@ -294,9 +319,6 @@ Output only the commit message. Do not include explanations, commentary, or code
   :config
   (setq gptel-commit-stream nil)
 
-  (defvar ai-commit--profile nil
-    "Cons of (BACKEND . MODEL) used for the next gptel-commit request.")
-
   (defun ai-commit--apply-profile (orig &rest args)
     (if ai-commit--profile
         (let ((gptel-commit-backend (car ai-commit--profile))
@@ -304,26 +326,7 @@ Output only the commit message. Do not include explanations, commentary, or code
           (apply orig args))
       (apply orig args)))
 
-  (advice-add 'gptel-commit--generate-message :around #'ai-commit--apply-profile)
-
-  (defun ai-commit--read-profile ()
-    "Prompt for lite/max and set `ai-commit--profile'."
-    (setq ai-commit--profile
-          (pcase (completing-read "AI commit: " '("lite" "max") nil t nil nil "lite")
-            ("lite" (cons ai-lite-backend 'deepseek-v4-flash))
-            ("max"  (cons ai-max-backend  'deepseek-v4-pro)))))
-
-  (defun ai-commit ()
-    "Pick lite/max, then generate a commit message from the staged diff."
-    (interactive)
-    (ai-commit--read-profile)
-    (call-interactively #'gptel-commit))
-
-  (defun ai-commit-rationale ()
-    "Pick lite/max, then write a rationale before generating the commit message."
-    (interactive)
-    (ai-commit--read-profile)
-    (call-interactively #'gptel-commit-rationale)))
+  (advice-add 'gptel-commit--generate-message :around #'ai-commit--apply-profile))
 
 (with-eval-after-load 'evil
   (add-hook 'git-commit-mode-hook

@@ -19,7 +19,7 @@
 (use-package git-gutter
   :demand t
   :config
-  (setq git-gutter:update-interval 0.02
+  (setq git-gutter:update-interval 0.3
         git-gutter:window-width 1
         git-gutter:modified-sign "┃"
         git-gutter:added-sign "┃"

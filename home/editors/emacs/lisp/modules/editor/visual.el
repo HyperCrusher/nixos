@@ -1,7 +1,8 @@
 ;;; -*- lexical-binding: t; -*-
-(use-package visual-fill-column)
-(use-package adaptive-wrap)
-(add-hook 'visual-line-mode-hook #'visual-fill-column-mode)
+(use-package visual-fill-column
+  :hook (visual-line-mode . visual-fill-column-mode))
+(use-package adaptive-wrap
+  :defer t)
 
 (use-package hl-todo
   :hook (prog-mode . hl-todo-mode))
