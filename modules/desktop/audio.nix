@@ -22,6 +22,8 @@
             matches = [ { "node.name" = "~alsa_output.*"; } ];
             actions.update-props = {
               "session.suspend-timeout-seconds" = 0;
+              "dither.method" = "wannamaker3";
+              "dither.noise" = 2;
             };
           }
         ];
