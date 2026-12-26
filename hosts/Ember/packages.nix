@@ -10,7 +10,7 @@ in
 {
   environment.systemPackages = with pkgs; [
     gnupg
-    proton-vpn
+    (proton-vpn.overrideAttrs { dontCheckPythonMetadata = true; })
     whois
     claude-desktop
   ];
