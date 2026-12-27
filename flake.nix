@@ -44,9 +44,15 @@
   };
 
   outputs =
-    { nixpkgs, home-manager, ... }@inputs:
+    {
+      self,
+      nixpkgs,
+      home-manager,
+      ...
+    }@inputs:
     let
       system = "x86_64-linux";
+      pkgs = nixpkgs.legacyPackages.${system};
 
       machines = builtins.attrNames (
         nixpkgs.lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./hosts)
@@ -75,10 +81,30 @@
         ];
       };
 
-      formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;
+      formatter.${system} = pkgs.nixfmt-tree;
 
-      devShells.${system}.default = nixpkgs.legacyPackages.${system}.mkShellNoCC {
-        packages = with nixpkgs.legacyPackages.${system}; [
+      checks.${system} = {
+        format = pkgs.runCommand "check-format" { nativeBuildInputs = [ pkgs.nixfmt ]; } ''
+          cd ${self}
+          find . -name '*.nix' -exec nixfmt --check {} +
+          touch $out
+        '';
+
+        unused = pkgs.runCommand "check-unused" { nativeBuildInputs = [ pkgs.deadnix ]; } ''
+          cd ${self}
+          deadnix --fail . --exclude hosts/*/hardware-configuration.nix
+          touch $out
+        '';
+
+        orphans = pkgs.runCommand "check-orphans" { } ''
+          cd ${self}
+          bash ${./checks/orphans.sh}
+          touch $out
+        '';
+      };
+
+      devShells.${system}.default = pkgs.mkShellNoCC {
+        packages = with pkgs; [
           nixfmt-tree
           nil
         ];

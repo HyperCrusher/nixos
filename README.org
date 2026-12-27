@@ -42,6 +42,7 @@ home/
   arch.nix         home config on its own, for non-NixOS machines
 hosts/
   Ember/           my desktop
+checks/            what nix flake check runs
 #+END_EXAMPLE
 
 Adding a machine is a new folder under =hosts/= with a =default.nix= that imports the modules it wants. The flake picks it up by name, nothing to register.
@@ -63,7 +64,7 @@ Without the aliases it's just:
 nixos-rebuild switch --sudo --flake ~/Repos/nixos
 #+END_SRC
 
-The flake has a dev shell with the formatter and a Nix language server. =nix fmt= before committing keeps things consistent.
+The flake has a dev shell with the formatter and a Nix language server. =nix fmt= before committing keeps things consistent, and =nix flake check= fails on bad formatting, unused code, or a Nix file that nothing imports.
 
 * Installing
 
