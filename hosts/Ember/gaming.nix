@@ -13,7 +13,10 @@
 
   programs.gamescope.enable = true;
 
-  environment.systemPackages = [ pkgs.mangohud ];
+  environment.systemPackages = with pkgs; [
+    mangohud
+    gale
+  ];
 
   programs.gamemode = {
     enable = true;
