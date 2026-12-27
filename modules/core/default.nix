@@ -6,7 +6,7 @@
     ./nix.nix
     ./settings.nix
     ./console.nix
-    ./ssh.nix
+    ./tailscale.nix
     ./yubikey.nix
     ./sops.nix
     ./packages.nix

@@ -34,7 +34,7 @@ Most of the Nix files are short and do one thing. If a file is long, it's becaus
 flake.nix          inputs, and one nixosConfiguration per folder in hosts/
 install.sh         fresh install, start to finish
 modules/
-  core/            nix settings, console, ssh, hardware key, sops, base packages
+  core/            nix settings, console, tailscale, hardware key, sops, base packages
   desktop/         hyprland, boot, audio, fonts, theme, desktop packages
 home/
   core/            zsh, git, ssh, personal sops secrets
