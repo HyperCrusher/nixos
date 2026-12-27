@@ -100,6 +100,7 @@ in
     '';
     ExecStart = [
       ""
+      # a rebuild runs this with plymouth long gone, the dash ignores that
       "-${pkgs.plymouth}/bin/plymouth quit --retain-splash"
     ];
   };

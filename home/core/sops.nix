@@ -69,6 +69,7 @@ in
 
   home.file.".config/sops/age/keys.txt".source = inputs.nix-secrets + "/yubikey-identity.txt";
 
+  # unlock-secrets starts it once the desktop is up
   systemd.user.services.sops-nix.Install.WantedBy = lib.mkForce [ ];
 
   sops = {
