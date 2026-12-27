@@ -16,6 +16,7 @@
     man-pages
     man-pages-posix
     pfetch
+    (removeAttrs python3 [ "doc" ])
     ripgrep
     rsync
     tealdeer
