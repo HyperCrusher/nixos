@@ -55,45 +55,48 @@ You need a YubiKey, your own fork of this repo, and a private repo with these fi
 .sops.yaml               who can open which file
 secrets/shared.yaml      hyper_password_hash
 secrets/personal.yaml    github_ssh_key, keyring_password, deepseek_api_key
+secrets/Ember.key        the key Ember opens shared.yaml with, one per machine
 github_ssh_key.pub       the public half of github_ssh_key
 yubikey-identity.txt     tells sops which YubiKey to ask
 #+END_EXAMPLE
 
 1. Get the tools with ~nix shell nixpkgs#{age,sops,mkpasswd,age-plugin-yubikey}~.
 2. Run ~age-plugin-yubikey --generate --pin-policy never~, then save the output of ~age-plugin-yubikey --identity~ as =yubikey-identity.txt=.
-3. Run ~age-keygen -pq=false -o key.txt~ to make the key for the new machine. It goes on a USB stick, never in the repo.
+3. Run ~age-keygen -pq=false -o key.txt~ to make the key for the new machine.
 4. Put both public keys in =.sops.yaml=:
 
    #+BEGIN_SRC yaml
    creation_rules:
      - path_regex: secrets/personal\.yaml$
        age: <yubikey>
+     - path_regex: secrets/.*\.key$
+       age: <yubikey>
      - path_regex: secrets/shared\.yaml$
        age: <yubikey>,<machine>
    #+END_SRC
 
 5. Fill in both files with ~sops secrets/shared.yaml~ and ~sops secrets/personal.yaml~. ~mkpasswd~ makes the password hash.
-6. Run ~ssh-keygen -t ed25519-sk -O resident -O application=ssh:github~ and add the public key to GitHub, so the installer can read the repo.
-7. Push the repo and put its address in =flake.nix= and =install.sh=, where your fork's address goes too. Then run ~nix flake update nix-secrets~ in the fork and push that as well, otherwise the install uses the old secrets.
+6. Lock the machine's key with ~sops encrypt --filename-override secrets/Ember.key key.txt > secrets/Ember.key~, then delete =key.txt=. Only the YubiKey can open it now.
+7. Run ~ssh-keygen -t ed25519-sk -O resident -O application=ssh:github~ and add the public key to GitHub, so the installer can read the repo.
+8. Push the repo, put its address in =flake.nix= and =install.sh= (where your fork's address goes too), and push the fork.
 
-For another machine later, make a new =key.txt=, add its public key to =.sops.yaml=, run ~sops updatekeys secrets/shared.yaml~, and push both repos as in step 7.
+For another machine later, make a new =key.txt=, add its public key to =.sops.yaml=, run ~sops updatekeys secrets/shared.yaml~, lock the key as in step 6 under that machine's name, and push.
 
 My name is also in =hosts/Ember/users.nix=, =home/arch.nix= and =home/core/git.nix=. You probably want yours there.
 
 * Installing
 
-Boot the NixOS minimal ISO, get online and partition the disk. Mount it at =/mnt=, with a FAT32 EFI partition at =/mnt/boot=, and plug in the stick with =key.txt=.
+Boot the NixOS minimal ISO, get online and partition the disk. Mount it at =/mnt=, with a FAT32 EFI partition at =/mnt/boot=.
 
 #+BEGIN_SRC bash
 git clone https://github.com/HyperCrusher/nixos /mnt/home/nixos
-sudo install -Dm600 /path/to/key.txt /mnt/var/lib/sops-nix/key.txt
 cd /mnt/home/nixos
 sudo ./install.sh Ember
 #+END_SRC
 
-Leave off the name to pick a machine from a list. The script asks for the YubiKey (one PIN, one touch) and does the rest, the hard part is already done.
+Leave off the name to pick a machine from a list. The script asks for the YubiKey (one PIN, then touch it whenever it blinks) and gets everything else from the secrets repo. The hard part is already done.
 
-After the reboot, touch the YubiKey when it asks and run ~sudo tailscale up --ssh~. Then delete =key.txt= from the stick, since it can open your password hash without the YubiKey.
+After the reboot, touch the YubiKey when it asks and run ~sudo tailscale up --ssh~. That's the whole thing.
 
 * Not on NixOS?
 

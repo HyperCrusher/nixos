@@ -11,7 +11,6 @@ die() {
 
 [[ $EUID -eq 0 ]] || die "This needs root. Try: sudo $0"
 mountpoint -q /mnt || die "Nothing is mounted at /mnt. Partition and mount your disks first."
-[[ -f /mnt/var/lib/sops-nix/key.txt ]] || die "There's no key at /mnt/var/lib/sops-nix/key.txt. Follow the Secrets section in the README first."
 
 if ! command -v git >/dev/null 2>&1 || ! command -v fzf >/dev/null 2>&1; then
   exec nix-shell -p git fzf --run "$(printf '%q ' "$0" "$@")"
@@ -46,6 +45,33 @@ Host github.com
   IdentitiesOnly yes
   StrictHostKeyChecking accept-new
 EOF
+
+echo "Getting the newest secrets, touch the YubiKey if it blinks"
+export NIX_CONFIG="extra-experimental-features = nix-command flakes"
+nix flake update nix-secrets --flake "$repo_dir"
+secrets="$(nix eval --raw --impure --expr "(builtins.getFlake \"$repo_dir\").inputs.nix-secrets.outPath")/secrets"
+tools=(nix shell --inputs-from "$repo_dir" nixpkgs#sops nixpkgs#age-plugin-yubikey nixpkgs#pcsclite --command)
+
+key_file=/mnt/var/lib/sops-nix/key.txt
+if [[ ! -f "$key_file" ]]; then
+  [[ -f "$secrets/$machine.key" ]] || die "The secrets repo has no secrets/$machine.key. Follow the Secrets section in the README first."
+
+  # the ISO doesn't run pcscd
+  if [[ ! -S /run/pcscd/pcscd.comm ]]; then
+    ccid="$(nix build --no-link --print-out-paths --inputs-from "$repo_dir" nixpkgs#ccid)"
+    PCSCLITE_HP_DROPDIR="$ccid/pcsc/drivers" "${tools[@]}" pcscd --disable-polkit
+  fi
+
+  mkdir -p "$(dirname "$key_file")"
+  for _ in 1 2 3 4 5; do
+    echo "Touch the YubiKey to unlock the key for $machine"
+    SOPS_AGE_KEY_FILE="$secrets/../yubikey-identity.txt" "${tools[@]}" sops decrypt --output "$key_file" "$secrets/$machine.key" \
+      && chmod 600 "$key_file" && break
+  done
+  [[ -f "$key_file" ]] || die "Could not unlock the key for $machine with the YubiKey."
+fi
+SOPS_AGE_KEY_FILE="$key_file" "${tools[@]}" sops decrypt "$secrets/shared.yaml" >/dev/null \
+  || die "The key for $machine can't open secrets/shared.yaml. Add it to .sops.yaml, run sops updatekeys secrets/shared.yaml and push."
 
 echo "Installing $machine, this takes a while"
 attempt=1
@@ -87,6 +113,4 @@ cat <<EOF
 
 Done. Reboot, log in as $user, then:
   sudo tailscale up --ssh
-
-Delete key.txt from your USB stick too, it can open your password hash.
 EOF
