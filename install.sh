@@ -11,9 +11,10 @@ die() {
 
 [[ $EUID -eq 0 ]] || die "This needs root. Try: sudo $0"
 mountpoint -q /mnt || die "Nothing is mounted at /mnt. Partition and mount your disks first."
+[[ -f /mnt/var/lib/sops-nix/key.txt ]] || die "There's no key at /mnt/var/lib/sops-nix/key.txt. Follow the Secrets section in the README first."
 
-if ! command -v git >/dev/null 2>&1 || ! command -v fzf >/dev/null 2>&1 || ! command -v age-keygen >/dev/null 2>&1; then
-  exec nix-shell -p git fzf age --run "$(printf '%q ' "$0" "$@")"
+if ! command -v git >/dev/null 2>&1 || ! command -v fzf >/dev/null 2>&1; then
+  exec nix-shell -p git fzf --run "$(printf '%q ' "$0" "$@")"
 fi
 
 if [[ "$repo_dir" != /mnt/* ]]; then
@@ -45,25 +46,6 @@ Host github.com
   IdentitiesOnly yes
   StrictHostKeyChecking accept-new
 EOF
-
-key_file=/mnt/var/lib/sops-nix/key.txt
-if [[ ! -f "$key_file" ]]; then
-  echo "Making a secrets key for $machine"
-  mkdir -p "$(dirname "$key_file")"
-  age-keygen -pq=false -o "$key_file" 2>/dev/null
-fi
-host_age_key="$(age-keygen -y "$key_file")"
-
-cat <<EOF
-
-This machine's secrets key is:
-  $host_age_key
-
-Add it to .sops.yaml in nix-secrets, run sops updatekeys on secrets/shared.yaml
-(and secrets/$machine.yaml if it exists), push, then continue. The install
-cannot decrypt your password without it.
-EOF
-read -rp "Press Enter to install "
 
 echo "Installing $machine, this takes a while"
 attempt=1
@@ -106,5 +88,5 @@ cat <<EOF
 Done. Reboot, log in as $user, then:
   sudo tailscale up --ssh
 
-Secrets key again, for later: $host_age_key
+Delete key.txt from your USB stick too, it can open your password hash.
 EOF
