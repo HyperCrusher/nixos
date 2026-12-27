@@ -3,6 +3,8 @@
 {
   imports = [
     ./zsh
+    ./git.nix
+    ./ssh.nix
     ./sops.nix
   ];
 
