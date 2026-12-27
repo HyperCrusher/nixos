@@ -100,7 +100,7 @@ in
     '';
     ExecStart = [
       ""
-      "${pkgs.plymouth}/bin/plymouth quit --retain-splash"
+      "-${pkgs.plymouth}/bin/plymouth quit --retain-splash"
     ];
   };
 
