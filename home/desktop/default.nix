@@ -1,5 +1,8 @@
 { config, inputs, ... }:
 
+let
+  palette = import ../../palette.nix;
+in
 {
   imports = [
     ./hyprland.nix
@@ -18,9 +21,9 @@
     enable = true;
     settings = {
       font = "JetBrainsMono Nerd Font 11";
-      background-color = "#1a1b26";
-      text-color = "#a9b1d6";
-      border-color = "#7aa2f7";
+      background-color = "#${palette.bgLight}";
+      text-color = "#${palette.fgDark}";
+      border-color = "#${palette.blue}";
       border-size = 2;
       border-radius = 8;
       padding = "12";
@@ -28,9 +31,9 @@
       width = 360;
       default-timeout = 15000;
       ignore-timeout = true;
-      "urgency=low".border-color = "#565f89";
+      "urgency=low".border-color = "#${palette.grayDark}";
       "urgency=critical" = {
-        border-color = "#f7768e";
+        border-color = "#${palette.red}";
         default-timeout = 0;
       };
       "app-name=\"NetworkManager Applet\"".invisible = 1;

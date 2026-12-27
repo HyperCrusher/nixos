@@ -6,6 +6,7 @@
 }:
 
 let
+  palette = import ../../palette.nix;
   node = lib.toUpper machine;
   mono = "${pkgs.dejavu_fonts}/share/fonts/truetype/DejaVuSansMono.ttf";
   theme =
@@ -21,10 +22,10 @@ let
         grub-mkfont -s 16 -o $out/mono16.pf2 ${mono}
         grub-mkfont -s 24 -o $out/mono24.pf2 ${mono}
 
-        magick -size 1x4 xc:'#16161e' -fill '#131319' -draw 'rectangle 0,0 0,1' PNG24:scan.png
+        magick -size 1x4 xc:'#${palette.bg}' -fill '#131319' -draw 'rectangle 0,0 0,1' PNG24:scan.png
         magick -size 2560x1440 tile:scan.png \
-          -fill '#1a1b26' -draw 'rectangle 0,1372 2560,1410' \
-          -fill '#16161e' -draw 'rectangle 0,1386 2560,1396' \
+          -fill '#${palette.bgLight}' -draw 'rectangle 0,1372 2560,1410' \
+          -fill '#${palette.bg}' -draw 'rectangle 0,1386 2560,1396' \
           -fill 'rgba(187,154,247,0.55)' -draw 'rectangle 0,1376 1640,1378' \
           -fill 'rgba(125,207,255,0.55)' -draw 'rectangle 96,1380 1736,1382' \
           -fill 'rgba(187,154,247,0.40)' -draw 'rectangle 1900,1398 2560,1400' \
@@ -40,7 +41,7 @@ let
         cat > $out/theme.txt <<EOF
         desktop-image: "background.png"
         desktop-image-scale-method: "crop"
-        desktop-color: "#16161e"
+        desktop-color: "#${palette.bg}"
         terminal-font: "DejaVu Sans Mono Regular 16"
         terminal-box: "select_*.png"
         terminal-left: "25%"
@@ -50,14 +51,14 @@ let
         terminal-border: "0"
         title-text: ""
 
-        + label { left = 0 top = 16% width = 100% align = "center" color = "#bb9af7" font = "DejaVu Sans Mono Regular 24" text = "${node} // NEBULA-CLASS ORBITAL NODE" }
-        + label { left = 0 top = 21% width = 100% align = "center" color = "#737aa2" font = "DejaVu Sans Mono Regular 16" text = "ACCESS LEVEL: ROOT        LOCKOUT: BYPASSED" }
-        + label { left = 0 top = 26% width = 100% align = "center" color = "#c0caf5" font = "DejaVu Sans Mono Regular 16" text = "select system to override_" }
+        + label { left = 0 top = 16% width = 100% align = "center" color = "#${palette.purple}" font = "DejaVu Sans Mono Regular 24" text = "${node} // NEBULA-CLASS ORBITAL NODE" }
+        + label { left = 0 top = 21% width = 100% align = "center" color = "#${palette.gray}" font = "DejaVu Sans Mono Regular 16" text = "ACCESS LEVEL: ROOT        LOCKOUT: BYPASSED" }
+        + label { left = 0 top = 26% width = 100% align = "center" color = "#${palette.fg}" font = "DejaVu Sans Mono Regular 16" text = "select system to override_" }
 
-        + label { left = 22% top = 32% width = 56% align = "left"  color = "#7dcfff" font = "DejaVu Sans Mono Regular 24" text = "⌜" }
-        + label { left = 22% top = 32% width = 56% align = "right" color = "#7dcfff" font = "DejaVu Sans Mono Regular 24" text = "⌝" }
-        + label { left = 22% top = 70% width = 56% align = "left"  color = "#7dcfff" font = "DejaVu Sans Mono Regular 24" text = "⌞" }
-        + label { left = 22% top = 70% width = 56% align = "right" color = "#7dcfff" font = "DejaVu Sans Mono Regular 24" text = "⌟" }
+        + label { left = 22% top = 32% width = 56% align = "left"  color = "#${palette.cyan}" font = "DejaVu Sans Mono Regular 24" text = "⌜" }
+        + label { left = 22% top = 32% width = 56% align = "right" color = "#${palette.cyan}" font = "DejaVu Sans Mono Regular 24" text = "⌝" }
+        + label { left = 22% top = 70% width = 56% align = "left"  color = "#${palette.cyan}" font = "DejaVu Sans Mono Regular 24" text = "⌞" }
+        + label { left = 22% top = 70% width = 56% align = "right" color = "#${palette.cyan}" font = "DejaVu Sans Mono Regular 24" text = "⌟" }
 
         + boot_menu {
           left = 25%
@@ -65,8 +66,8 @@ let
           width = 50%
           height = 34%
           item_font = "DejaVu Sans Mono Regular 16"
-          item_color = "#a9b1d6"
-          selected_item_color = "#7dcfff"
+          item_color = "#${palette.fgDark}"
+          selected_item_color = "#${palette.cyan}"
           selected_item_pixmap_style = "select_*.png"
           item_height = 36
           item_padding = 8
@@ -77,20 +78,20 @@ let
           scrollbar = false
         }
 
-        + label { id = "__timeout__" left = 0 top = 78% width = 100% align = "center" color = "#ff9e64" font = "DejaVu Sans Mono Regular 16" text = "FORCE UPLOAD IMMINENT · abort window closing" }
+        + label { id = "__timeout__" left = 0 top = 78% width = 100% align = "center" color = "#${palette.orange}" font = "DejaVu Sans Mono Regular 16" text = "FORCE UPLOAD IMMINENT · abort window closing" }
         + progress_bar {
           id = "__timeout__"
           left = 25%
           top = 82%
           width = 50%
           height = 18
-          fg_color = "#7dcfff"
-          bg_color = "#1f2335"
-          border_color = "#16161e"
+          fg_color = "#${palette.cyan}"
+          bg_color = "#${palette.bgBlue}"
+          border_color = "#${palette.bg}"
           show_text = false
         }
 
-        + label { left = 0 top = 90% width = 100% align = "center" color = "#565f89" font = "DejaVu Sans Mono Regular 16" text = "↑↓ cycle   ⏎ jack in   e tamper   c raw shell" }
+        + label { left = 0 top = 90% width = 100% align = "center" color = "#${palette.grayDark}" font = "DejaVu Sans Mono Regular 16" text = "↑↓ cycle   ⏎ jack in   e tamper   c raw shell" }
         EOF
       '';
 in
@@ -98,7 +99,7 @@ in
   boot.loader.grub = {
     inherit theme;
     splashImage = null;
-    backgroundColor = "#16161e";
+    backgroundColor = "#${palette.bg}";
     gfxmodeEfi = "2560x1440,1920x1080,auto";
     extraPerEntryConfig = ''
       echo "> handshake with ${node} accepted"

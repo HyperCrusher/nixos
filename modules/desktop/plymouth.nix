@@ -1,7 +1,7 @@
 { pkgs, machine, ... }:
 
 let
-  fg = "#c0caf5";
+  palette = import ../../palette.nix;
   rings =
     (pkgs.adi1090x-plymouth-themes.override { selected_themes = [ "rings" ]; }).overrideAttrs
       (old: {
@@ -9,7 +9,7 @@ let
         installPhase = old.installPhase + ''
           theme=$out/share/plymouth/themes/rings
           for f in $theme/*.png; do
-            magick "$f" -colorspace gray -alpha copy -fill '${fg}' -colorize 100 "$f"
+            magick "$f" -colorspace gray -alpha copy -fill '#${palette.fg}' -colorize 100 "$f"
           done
           sed -i \
             -e 's/Image.Text(\(.*\), 1, 1, 1)/Image.Text(\1, 0.753, 0.792, 0.961)/' \
