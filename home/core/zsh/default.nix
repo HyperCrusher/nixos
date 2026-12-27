@@ -1,9 +1,7 @@
 { config, pkgs, ... }:
 
 {
-  home.packages = with pkgs; [
-    p7zip-rar
-  ];
+  home.packages = [ pkgs.p7zip-rar ];
 
   programs.zsh = {
     enable = true;

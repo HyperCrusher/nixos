@@ -7,7 +7,7 @@
 
     ./hardware-configuration.nix
     ./boot.nix
-    ./graphicscard.nix
+    ./graphics-card.nix
     ./network.nix
     ./users.nix
     ./packages.nix

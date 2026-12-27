@@ -2,11 +2,11 @@
 
 {
   programs.steam = {
+    enable = true;
     package = pkgs.steam.override {
       # the sandbox hides /etc/brave
       extraBwrapArgs = [ "--symlink /.host-etc/brave /etc/brave" ];
     };
-    enable = true;
     extraCompatPackages = [ pkgs.proton-ge-bin ];
     protontricks.enable = true;
   };
