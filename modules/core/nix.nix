@@ -46,7 +46,6 @@
   };
 
   nixpkgs.config.allowUnfree = true;
-  nixpkgs.overlays = [ ];
 
   programs.nix-ld.enable = true;
 
