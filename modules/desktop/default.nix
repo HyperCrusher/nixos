@@ -11,6 +11,8 @@
     ./input-method.nix
     ./theme.nix
     ./emacs.nix
+    ./ghostty.nix
+    ./rofi.nix
     ./thunar.nix
     ./brave.nix
     ./protonvpn.nix

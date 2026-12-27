@@ -5,11 +5,8 @@
     krita
     mpv
     pavucontrol
-    rofi
-    ghostty
     waypipe
     ntfs3g
-    hyprpaper
     libnotify
     hyprshot
     yazi

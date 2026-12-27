@@ -11,6 +11,8 @@
     ./network.nix
     ./users.nix
     ./packages.nix
+    ./direnv.nix
+    ./claude-desktop.nix
     ./wps.nix
     ./gaming.nix
     ./jellyfin.nix

@@ -9,6 +9,7 @@
     ./tailscale.nix
     ./yubikey.nix
     ./sops.nix
+    ./neovim.nix
     ./packages.nix
   ];
 }
