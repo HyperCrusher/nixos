@@ -82,7 +82,7 @@ yubikey-identity.txt     tells sops which YubiKey to ask
 
 For another machine later, make a new =key.txt=, add its public key to =.sops.yaml=, run ~sops updatekeys secrets/shared.yaml~, lock the key as in step 6 under that machine's name, and push.
 
-My name is also in =hosts/Ember/users.nix=, =home/arch.nix= and =home/core/git.nix=. You probably want yours there.
+My name is also in =hosts/Ember/users.nix=, =home/arch.nix= and =home/desktop/git.nix=. You probably want yours there.
 
 * Installing
 

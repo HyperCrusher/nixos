@@ -2,6 +2,8 @@
 
 {
   imports = [
+    ./yubikey.nix
+    ./sops.nix
     ./hyprland.nix
     ./plymouth.nix
     ./grub.nix

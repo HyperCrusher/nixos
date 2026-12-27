@@ -2,6 +2,9 @@
 
 {
   imports = [
+    ./sops.nix
+    ./git.nix
+    ./ssh.nix
     ./hyprland.nix
     ./emacs.nix
     ./ghostty.nix
