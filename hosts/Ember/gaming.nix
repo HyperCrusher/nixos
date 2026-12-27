@@ -3,6 +3,7 @@
 {
   programs.steam = {
     package = pkgs.steam.override {
+      # the sandbox hides /etc/brave
       extraBwrapArgs = [ "--symlink /.host-etc/brave /etc/brave" ];
     };
     enable = true;

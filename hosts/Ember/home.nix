@@ -9,6 +9,7 @@
 
   home.packages = with pkgs; [
     (discord.overrideAttrs (old: {
+      # the sandbox hides /etc/brave
       extraBwrapArgs = (old.extraBwrapArgs or [ ]) ++ [ "--symlink /.host-etc/brave /etc/brave" ];
     }))
     ani-cli
