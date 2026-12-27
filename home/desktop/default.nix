@@ -6,6 +6,7 @@ in
 {
   imports = [
     ./hyprland.nix
+    ./emacs.nix
     ./brave.nix
     ./protonvpn.nix
   ];

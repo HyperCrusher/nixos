@@ -13,6 +13,7 @@
     ./emacs.nix
     ./thunar.nix
     ./brave.nix
+    ./protonvpn.nix
     ./packages.nix
   ];
 }

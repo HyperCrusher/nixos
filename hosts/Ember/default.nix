@@ -11,7 +11,7 @@
     ./network.nix
     ./users.nix
     ./packages.nix
-    ./office.nix
+    ./wps.nix
     ./gaming.nix
     ./jellyfin.nix
     ./virtualisation.nix

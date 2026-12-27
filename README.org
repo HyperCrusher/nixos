@@ -37,9 +37,9 @@ modules/
   core/            nix settings, console, ssh, hardware key, sops, base packages
   desktop/         hyprland, boot, audio, fonts, theme, desktop packages
 home/
-  core/            zsh, personal sops secrets, editors
-  desktop/         hyprland lua, ghostty, rofi, thunar, brave, proton vpn
-  editors/         emacs
+  core/            zsh, personal sops secrets
+  desktop/         hyprland lua, emacs, ghostty, rofi, thunar, brave, proton vpn
+  editors/         the emacs config itself
   arch.nix         home config on its own, for non-NixOS machines
 hosts/
   Ember/           my desktop
