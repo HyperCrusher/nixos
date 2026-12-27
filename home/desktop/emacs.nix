@@ -7,7 +7,7 @@ let
 in
 {
   home.file.".emacs.d".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Repos/nixos/home/editors/emacs";
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Repos/nixos/home/desktop/emacs";
 
   xdg.desktopEntries = {
     emacs = {

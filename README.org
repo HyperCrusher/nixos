@@ -39,7 +39,6 @@ modules/
 home/
   core/            zsh, personal sops secrets
   desktop/         hyprland lua, emacs, ghostty, rofi, thunar, brave, proton vpn
-  editors/         the emacs config itself
   arch.nix         home config on its own, for non-NixOS machines
 hosts/
   Ember/           my desktop
