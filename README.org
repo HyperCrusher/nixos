@@ -22,7 +22,7 @@ An app has the same file name in =modules= and =home=, so searching for =brave.n
 
 =~/.emacs.d= links straight to =home/desktop/emacs= instead of the Nix store. Editing it is just editing it, no rebuild.
 
-For a new machine, add a folder to =hosts/= with a =default.nix= that imports what it should have. The flake finds it by name.
+For a new machine, add a folder to =hosts/= with a =default.nix= that imports what it should have. The flake finds it by name. =core= works on any machine, =desktop= is for the ones you sit at, with your YubiKey plugged in.
 
 * What's in It
 
@@ -47,7 +47,7 @@ Before a commit, =nix fmt= formats everything and =nix flake check= fails on unu
 
 * Secrets
 
-Do this first, on a computer that already works. Nobody wants to edit encrypted files from a live USB.
+A server that only uses =core= can skip all of this. For anything else, do it first, on a computer that already works. Nobody wants to edit encrypted files from a live USB.
 
 You need a YubiKey, your own fork of this repo, and a private repo with these files:
 
@@ -94,9 +94,9 @@ cd /mnt/home/nixos
 sudo ./install.sh Ember
 #+END_SRC
 
-Leave off the name to pick a machine from a list. The script asks for the YubiKey (one PIN, then touch it whenever it blinks) and gets everything else from the secrets repo. The hard part is already done.
+Leave off the name to pick a machine from a list. The script asks for the YubiKey right at the start (one PIN, then touch it whenever it blinks) and gets everything else from the secrets repo, so you can walk away after that. A server that only uses =core= is never asked for it.
 
-After the reboot, touch the YubiKey when it asks and run ~sudo tailscale up --ssh~. That's the whole thing.
+After the reboot, touch the YubiKey if it asks and run ~sudo tailscale up --ssh~. That's the whole thing.
 
 * Not on NixOS?
 
