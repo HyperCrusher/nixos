@@ -22,7 +22,9 @@ An app has the same file name in =modules= and =home=, so searching for =brave.n
 
 =~/.emacs.d= links straight to =home/desktop/emacs= instead of the Nix store. Editing it is just editing it, no rebuild.
 
-For a new machine, add a folder to =hosts/= with a =default.nix= that imports what it should have. The flake finds it by name. =core= works on any machine, =desktop= is for the ones you sit at, with your YubiKey plugged in.
+For a new machine, add a folder to =hosts/= with a =default.nix= that imports what it should have. The flake finds it by name. =core= works on any machine, =desktop= is for the ones you sit at, with your YubiKey plugged in, and =server= is for the ones you only reach over SSH.
+
+To start a server, copy =hosts/bare-server= and give it a name. It's a shell, git and the usual tools, and it only lets in my SSH key. The installer replaces its =hardware-configuration.nix= with the real one.
 
 * What's in It
 
@@ -82,7 +84,7 @@ yubikey-identity.txt     tells sops which YubiKey to ask
 
 For another machine later, make a new =key.txt=, add its public key to =.sops.yaml=, run ~sops updatekeys secrets/shared.yaml~, lock the key as in step 6 under that machine's name, and push.
 
-My name is also in =hosts/Ember/users.nix=, =home/arch.nix= and =home/desktop/git.nix=. You probably want yours there.
+My name is also in =users.nix= of both hosts, =home/arch.nix= and =home/desktop/git.nix=, and my SSH key is in =modules/server/openssh.nix=. You probably want yours there.
 
 * Installing
 

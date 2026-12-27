@@ -4,10 +4,13 @@
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
-    settings."github.com" = {
-      IdentityFile = "~/.ssh/id_github";
-      IdentitiesOnly = "yes";
-      StrictHostKeyChecking = "accept-new";
+    settings = {
+      "github.com" = {
+        IdentityFile = "~/.ssh/id_github";
+        IdentitiesOnly = "yes";
+        StrictHostKeyChecking = "accept-new";
+      };
+      "*".IdentityFile = "~/.ssh/id_github";
     };
   };
 
