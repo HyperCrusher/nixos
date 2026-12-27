@@ -47,6 +47,7 @@ let
         ];
       };
 
+  # the yubikey only waits so long for a touch, so it asks again
   unlockSecrets = pkgs.writeShellScriptBin "unlock-secrets" ''
     secrets="$HOME/.config/sops-nix/secrets"
     [ -e "$secrets/github_ssh_key" ] && exec ${unlockKeyring} "$secrets/keyring_password"
