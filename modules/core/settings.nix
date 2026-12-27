@@ -2,16 +2,24 @@
 
 {
   networking.hostName = machine;
-  networking.firewall.enable = true;
-  networking.firewall.checkReversePath = "loose";
+
+  networking.firewall = {
+    enable = true;
+    checkReversePath = "loose";
+  };
 
   time.timeZone = "America/Phoenix";
 
-  i18n.defaultLocale = "en_US.UTF-8";
-  i18n.extraLocales = [ "ja_JP.UTF-8/UTF-8" ];
+  i18n = {
+    defaultLocale = "en_US.UTF-8";
+    extraLocales = [ "ja_JP.UTF-8/UTF-8" ];
+  };
 
-  programs.zsh.enable = true;
-  programs.zsh.enableCompletion = false;
+  programs.zsh = {
+    enable = true;
+    enableCompletion = false;
+  };
+
   users.defaultUserShell = pkgs.zsh;
 
   environment.variables.EDITOR = "nvim";
