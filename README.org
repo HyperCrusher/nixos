@@ -2,102 +2,107 @@
 
 * My NixOS Setup
 
-Welcome! This repo holds the configuration for my NixOS system(s), and the user side of things for a machine or two that aren't NixOS.
+My NixOS config, plus the home half on its own for a machine or two that aren't NixOS.
 
-It's a rewrite of a previous attempt that got... well, let's just say "overly ambitious". I tried managing *everything* through Nix, every single app config file, and it became a pain. Then I swung the other way and split my dotfiles off into their own repo, which was tidy right up until I wanted the two halves to agree on anything.
+This is the third go. The first one was, let's say, /overly ambitious/: every single app config went through Nix, and it became a pain. Then I moved my dotfiles to their own repo, which was very tidy, right up until the two halves had to agree on something. Now it's all in one place again, split into system and home, and flat enough that even I can find things.
 
-So this is the third go. Everything lives here again, but with a clearer line down the middle, and the file structure is flat enough that I can find things.
-
-* Keep It Simple
-
-The core idea now is:
-1. *=modules/= is the system:* packages, services, hardware, boot, users. Stuff that needs root and a rebuild.
-2. *=home/= is me:* my shell, my editor, Hyprland, the browser, secrets I carry around. Managed with Home Manager, but still plain config files where that makes sense.
-3. *=hosts/= is where they meet:* one folder per machine saying which of the above it wants, plus whatever is unique to that box.
-
-Home Manager runs as a NixOS module, so one =rebuild= does both halves. The configs that I poke at daily, Emacs mostly, are symlinked straight out of the repo rather than copied into the store. Editing them is just editing them. No rebuild.
-
-Most of the Nix files are short and do one thing. If a file is long, it's because the thing it configures is long.
-
-* What's In Here
-
-- *Hyprland*, configured in Lua, with a dwindle layout and per-monitor workspaces.
-- *Emacs* as the editor for everything, running as a daemon.
-- *Zsh*, *Ghostty*, *rofi*, *Thunar*, *Brave*, all themed Tokyo Night as far as each of them allows.
-- *Boot*: GRUB with a themed menu, Plymouth with a typewriter splash, dual boot with Windows. There's a startup sound. I regret nothing.
-- *Secrets* via sops-nix. A hardware key unlocks the personal ones once per login, the machine's own key handles anything needed at boot, and the encrypted files themselves live in a private repo that gets pulled in as a flake input. Nothing secret touches this repo.
-- *Gaming*, *virtualisation*, a Jellyfin server, Proton VPN that connects itself at login, and the usual pile of things a desktop needs.
-
-* Structure
+* Layout
 
 #+BEGIN_EXAMPLE
-flake.nix          inputs, and one nixosConfiguration per folder in hosts/
-install.sh         fresh install, start to finish
-modules/
-  core/            nix settings, console, tailscale, hardware key, sops, base packages
-  desktop/         hyprland, boot, audio, fonts, theme, desktop packages
-home/
-  core/            zsh, git, ssh, personal sops secrets
-  desktop/         hyprland lua, emacs, ghostty, rofi, thunar, brave, proton vpn
-  arch.nix         home config on its own, for non-NixOS machines
-hosts/
-  Ember/           my desktop
-checks/            what nix flake check runs
+flake.nix      inputs, and one system per folder in hosts/
+palette.nix    the Tokyo Night colors the Nix files share
+install.sh     fresh install from the NixOS ISO
+modules/       the system: packages, services, boot
+home/          me: shell, editor, desktop and secrets, with Home Manager
+hosts/         one folder per machine, for what only that machine has
+checks/        what nix flake check runs
 #+END_EXAMPLE
 
-Adding a machine is a new folder under =hosts/= with a =default.nix= that imports the modules it wants. The flake picks it up by name, nothing to register.
+An app has the same file name in =modules= and =home=, so searching for =brave.nix= finds all of it. Importing a file turns it on, there are no options to set. If a file is long, blame the thing it configures.
 
-* Day To Day
+=~/.emacs.d= links straight to =home/desktop/emacs= instead of the Nix store. Editing it is just editing it, no rebuild.
 
-A few aliases from the zsh config, since they're what I actually type:
+For a new machine, add a folder to =hosts/= with a =default.nix= that imports what it should have. The flake finds it by name.
 
-#+BEGIN_SRC bash
-rebuild    # nixos-rebuild switch, the usual
-update     # bump every flake input, then rebuild
-relaunch   # pull, rebuild for next boot, reboot
-edit-keys  # open the secrets file, commit, push, pull it back in, rebuild
-#+END_SRC
+* What's in It
 
-Without the aliases it's just:
+- Hyprland, configured in Lua
+- Emacs for everything, running as a daemon
+- Zsh, Ghostty, rofi, Thunar and Brave, in Tokyo Night as far as each of them allows
+- A themed GRUB and Plymouth, and dual boot with Windows
+- A startup sound. /I regret nothing./
+- Secrets with sops-nix, unlocked with a YubiKey once per login
+- Steam, Docker, virtual machines, Jellyfin, and Proton VPN that connects at login
 
-#+BEGIN_SRC bash
-nixos-rebuild switch --sudo --flake ~/Repos/nixos
-#+END_SRC
+* Day to Day
 
-The flake has a dev shell with the formatter and a Nix language server. =nix fmt= before committing keeps things consistent, and =nix flake check= fails on bad formatting, unused code, or a Nix file that nothing imports.
+#+BEGIN_EXAMPLE
+rebuild      build and switch
+update       update every flake input, then rebuild
+relaunch     pull, build for the next boot, reboot
+edit-keys    edit the secrets, push them, rebuild
+#+END_EXAMPLE
+
+Before a commit, =nix fmt= formats everything and =nix flake check= fails on unused code or a file that nothing imports.
+
+* Secrets
+
+Do this first, on a computer that already works. Nobody wants to edit encrypted files from a live USB.
+
+You need a YubiKey, your own fork of this repo, and a private repo with these files:
+
+#+BEGIN_EXAMPLE
+.sops.yaml               who can open which file
+secrets/shared.yaml      hyper_password_hash
+secrets/personal.yaml    github_ssh_key, keyring_password, deepseek_api_key
+github_ssh_key.pub       the public half of github_ssh_key
+yubikey-identity.txt     tells sops which YubiKey to ask
+#+END_EXAMPLE
+
+1. Get the tools with ~nix shell nixpkgs#{age,sops,mkpasswd,age-plugin-yubikey}~.
+2. Run ~age-plugin-yubikey --generate --pin-policy never~, then save the output of ~age-plugin-yubikey --identity~ as =yubikey-identity.txt=.
+3. Run ~age-keygen -pq=false -o key.txt~ to make the key for the new machine. It goes on a USB stick, never in the repo.
+4. Put both public keys in =.sops.yaml=:
+
+   #+BEGIN_SRC yaml
+   creation_rules:
+     - path_regex: secrets/personal\.yaml$
+       age: <yubikey>
+     - path_regex: secrets/shared\.yaml$
+       age: <yubikey>,<machine>
+   #+END_SRC
+
+5. Fill in both files with ~sops secrets/shared.yaml~ and ~sops secrets/personal.yaml~. ~mkpasswd~ makes the password hash.
+6. Run ~ssh-keygen -t ed25519-sk -O resident -O application=ssh:github~ and add the public key to GitHub, so the installer can read the repo.
+7. Push the repo and put its address in =flake.nix= and =install.sh=, where your fork's address goes too. Then run ~nix flake update nix-secrets~ in the fork and push that as well, otherwise the install uses the old secrets.
+
+For another machine later, make a new =key.txt=, add its public key to =.sops.yaml=, run ~sops updatekeys secrets/shared.yaml~, and push both repos as in step 7.
+
+My name is also in =hosts/Ember/users.nix=, =home/arch.nix= and =home/core/git.nix=. You probably want yours there.
 
 * Installing
 
-Boot the NixOS minimal ISO, get online, partition the disk however you like with a FAT32 EFI partition, and mount it all at =/mnt= with the EFI partition at =/mnt/boot=. Then:
+Boot the NixOS minimal ISO, get online and partition the disk. Mount it at =/mnt=, with a FAT32 EFI partition at =/mnt/boot=, and plug in the stick with =key.txt=.
 
 #+BEGIN_SRC bash
 git clone https://github.com/HyperCrusher/nixos /mnt/home/nixos
+sudo install -Dm600 /path/to/key.txt /mnt/var/lib/sops-nix/key.txt
 cd /mnt/home/nixos
 sudo ./install.sh Ember
 #+END_SRC
 
-Leave off the machine name and it gives you a picker. The script then:
+Leave off the name to pick a machine from a list. The script asks for the YubiKey (one PIN, one touch) and does the rest, the hard part is already done.
 
-1. Writes the hardware config for this machine and adds it to git, so the flake can see it.
-2. Asks for the hardware key. One PIN, one touch, and the installer can reach the private secrets repo.
-3. Makes a key for the machine and shows it, then waits. This is the moment to add that key to the secrets repo so the machine can read what it needs at boot. Press Enter when that's pushed.
-4. Installs. Retries a couple of times if the network flakes out mid-download.
-5. Moves the repo into your home, clones the secrets repo next to it, and prints the machine key one more time for later.
+After the reboot, touch the YubiKey when it asks and run ~sudo tailscale up --ssh~. Then delete =key.txt= from the stick, since it can open your password hash without the YubiKey.
 
-Reboot, log in, touch the key when the prompt appears, and that's the whole thing. Password, SSH key, git signing, API keys all come from the secrets repo. Nothing to type in afterwards.
-
-If you're not me, the secrets part won't work for you, since you don't have my key. Swap =modules/core/sops.nix= and =home/core/sops.nix= for your own, or delete them and set a password the old way.
-
-* Not On NixOS?
-
-The home half stands on its own. On Arch or anything else with Nix installed:
+* Not on NixOS?
 
 #+BEGIN_SRC bash
 home-manager switch --flake ~/Repos/nixos#Hyper
 #+END_SRC
 
-That's =home/arch.nix=, which pulls in the same =home/core= and =home/desktop= as the NixOS hosts do. Same shell, same editor, same Hyprland config, no system half.
+Same shell, same editor, same Hyprland, no system half (it needs the secrets repo too)
 
 * That's It!
 
-Feel free to look around. It's geared towards my setup, but hopefully the layout makes sense and some of it is worth stealing. Cheers!
+Feel free to look around. It's built around my setup, but some of it should be worth stealing. Cheers!
