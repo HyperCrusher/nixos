@@ -4,6 +4,7 @@
   imports = [
     ./yubikey.nix
     ./sops.nix
+    ./tailscale.nix
     ./hyprland.nix
     ./plymouth.nix
     ./grub.nix

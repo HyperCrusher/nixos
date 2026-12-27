@@ -121,4 +121,6 @@ cat <<EOF
 
 Done. Reboot, log in as $user, then:
   sudo tailscale up --ssh
+
+On a server, run join-network instead.
 EOF

@@ -1,8 +1,5 @@
 { ... }:
 
 {
-  services.tailscale = {
-    enable = true;
-    extraSetFlags = [ "--ssh" ];
-  };
+  services.tailscale.enable = true;
 }
