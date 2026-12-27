@@ -43,6 +43,7 @@ rebuild      build and switch
 update       update every flake input, then rebuild
 relaunch     pull, build for the next boot, reboot
 edit-keys    edit the secrets, push them, rebuild
+deploy web   build a server here and switch it over SSH
 #+END_EXAMPLE
 
 Before a commit, =nix fmt= formats everything and =nix flake check= fails on unused code or a file that nothing imports.
@@ -101,6 +102,8 @@ Leave off the name to pick a machine from a list. The script asks for the YubiKe
 After the reboot, touch the YubiKey if it asks and run ~sudo tailscale up --ssh~. That's the whole thing.
 
 On a server, log in over SSH and run ~join-network~ instead. It gives you a link to approve in your browser, has you try the new connection, and then closes SSH for everything but Tailscale. Your Tailscale access controls need a =tag:server= for this.
+
+Every server starts out as =bare-server=. To turn one into =web=, copy =hosts/bare-server= to =hosts/web=, change what you like and run ~deploy web bare-server~ from the desktop. That also gets the server's hardware config into the repo, so commit it after. From then on it's just ~deploy web~.
 
 * Not on NixOS?
 

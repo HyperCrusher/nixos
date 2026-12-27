@@ -5,6 +5,7 @@
     ./sops.nix
     ./git.nix
     ./ssh.nix
+    ./servers.nix
     ./hyprland.nix
     ./emacs.nix
     ./ghostty.nix
