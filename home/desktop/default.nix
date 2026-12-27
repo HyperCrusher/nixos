@@ -33,13 +33,11 @@
         border-color = "#f7768e";
         default-timeout = 0;
       };
+      "app-name=\"NetworkManager Applet\"".invisible = 1;
     };
   };
 
-  dconf.settings."org/gnome/nm-applet" = {
-    disable-connected-notifications = true;
-    disable-disconnected-notifications = true;
-  };
+  dconf.enable = false;
 
   xdg.userDirs = {
     enable = true;
