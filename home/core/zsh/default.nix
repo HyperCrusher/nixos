@@ -6,6 +6,7 @@
   programs.zsh = {
     enable = true;
     dotDir = "${config.xdg.configHome}/zsh";
+    defaultKeymap = "emacs";
 
     history = {
       path = "${config.xdg.configHome}/zsh/history";
@@ -30,7 +31,6 @@
         "zsh-users/zsh-history-substring-search"
         "ChrisPenner/copy-pasta kind:defer"
         "mdumitru/fancy-ctrl-z kind:defer"
-        "jeffreytse/zsh-vi-mode kind:defer"
       ];
     };
 

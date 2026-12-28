@@ -112,21 +112,21 @@ fi
 
 eza
 
-bindkey -M emacs '^[[A' history-substring-search-up
-bindkey -M viins '^[[A' history-substring-search-up
-bindkey -M vicmd '^[[A' history-substring-search-up
+bindkey '^[[A' history-substring-search-up
+bindkey '^[OA' history-substring-search-up
 
-bindkey -M emacs '^[[B' history-substring-search-down
-bindkey -M viins '^[[B' history-substring-search-down
-bindkey -M vicmd '^[[B' history-substring-search-down
+bindkey '^[[B' history-substring-search-down
+bindkey '^[OB' history-substring-search-down
 
-bindkey -M emacs '^[OA' history-substring-search-up
-bindkey -M viins '^[OA' history-substring-search-up
-bindkey -M vicmd '^[OA' history-substring-search-up
+bindkey '^[[H' beginning-of-line
+bindkey '^[OH' beginning-of-line
+bindkey '^[[1~' beginning-of-line
 
-bindkey -M emacs '^[OB' history-substring-search-down
-bindkey -M viins '^[OB' history-substring-search-down
-bindkey -M vicmd '^[OB' history-substring-search-down
+bindkey '^[[F' end-of-line
+bindkey '^[OF' end-of-line
+bindkey '^[[4~' end-of-line
+
+bindkey '^[[3~' delete-char
 
 HISTORY_SUBSTRING_SEARCH_ENSURE_UNIQUE=1
 
