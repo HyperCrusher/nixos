@@ -15,4 +15,9 @@
     enable = true;
     enable32Bit = true;
   };
+
+  environment.sessionVariables = {
+    VK_LOADER_DRIVERS_DISABLE = "*panfrost*";
+    MESA_VK_IGNORE_CONFORMANCE_WARNING = "true";
+  };
 }
