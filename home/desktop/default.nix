@@ -18,5 +18,6 @@
     ./polkit.nix
     ./user-dirs.nix
     ./default-apps.nix
+    ./syspower.nix
   ];
 }

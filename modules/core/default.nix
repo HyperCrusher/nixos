@@ -7,6 +7,7 @@
     ./settings.nix
     ./console.nix
     ./tailscale.nix
+    ./zsh.nix
     ./neovim.nix
     ./packages.nix
   ];

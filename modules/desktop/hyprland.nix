@@ -15,15 +15,5 @@
 
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
 
-  services.gnome.gnome-keyring.enable = true;
-  security.pam.services.sddm.enableGnomeKeyring = true;
-
-  services.displayManager = {
-    defaultSession = "hyprland-uwsm";
-    sddm = {
-      enable = true;
-      wayland.enable = true;
-      settings.General.Numlock = "on";
-    };
-  };
+  services.displayManager.defaultSession = "hyprland-uwsm";
 }

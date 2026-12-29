@@ -49,7 +49,7 @@
       lsblk = "command lsblk --output name,label,size,rota,mountpoints,fstype";
     };
 
-    initContent = builtins.readFile ./init.zsh;
+    initContent = builtins.readFile ./zsh/init.zsh;
   };
 
   programs.zoxide = {
@@ -59,6 +59,6 @@
 
   programs.oh-my-posh = {
     enable = true;
-    settings = builtins.fromJSON (builtins.readFile ./omp.json);
+    settings = builtins.fromJSON (builtins.readFile ./zsh/omp.json);
   };
 }

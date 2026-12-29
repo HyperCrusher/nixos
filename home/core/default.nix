@@ -2,9 +2,8 @@
 
 {
   imports = [
-    ./zsh
+    ./home-manager.nix
+    ./zsh.nix
     ./tmux.nix
   ];
-
-  programs.home-manager.enable = true;
 }

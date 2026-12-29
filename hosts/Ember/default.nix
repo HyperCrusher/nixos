@@ -9,6 +9,7 @@
     ./boot.nix
     ./graphics-card.nix
     ./network.nix
+    ./bluetooth.nix
     ./users.nix
     ./packages.nix
     ./direnv.nix

@@ -5,6 +5,8 @@
     ./yubikey.nix
     ./sops.nix
     ./tailscale.nix
+    ./sddm.nix
+    ./keyring.nix
     ./hyprland.nix
     ./plymouth.nix
     ./grub.nix

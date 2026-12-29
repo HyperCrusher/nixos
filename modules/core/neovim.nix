@@ -6,4 +6,6 @@
     viAlias = true;
     vimAlias = true;
   };
+
+  environment.variables.EDITOR = "nvim";
 }

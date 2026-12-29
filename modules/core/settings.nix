@@ -1,4 +1,4 @@
-{ pkgs, machine, ... }:
+{ machine, ... }:
 
 {
   networking.hostName = machine;
@@ -15,14 +15,6 @@
     extraLocales = [ "ja_JP.UTF-8/UTF-8" ];
   };
 
-  programs.zsh = {
-    enable = true;
-    enableCompletion = false;
-  };
-
-  users.defaultUserShell = pkgs.zsh;
-
-  environment.variables.EDITOR = "nvim";
   environment.localBinInPath = true;
 
   security.sudo = {
