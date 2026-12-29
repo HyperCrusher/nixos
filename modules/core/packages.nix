@@ -5,7 +5,6 @@
     git
     lazygit
     bottom
-    stow
     bat
     eza
     fd
