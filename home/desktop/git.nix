@@ -1,5 +1,8 @@
 { inputs, ... }:
 
+let
+  email = "hypercrusher@proton.me";
+in
 {
   programs.git = {
     enable = true;
@@ -10,7 +13,7 @@
     };
     settings = {
       user.name = "Hyper";
-      user.email = "hypercrusher@proton.me";
+      user.email = email;
       init.defaultBranch = "master";
       gpg.ssh.allowedSignersFile = "~/.ssh/allowed_signers";
     };
@@ -22,5 +25,5 @@
   };
 
   home.file.".ssh/allowed_signers".text =
-    "hypercrusher@proton.me " + builtins.readFile (inputs.nix-secrets + "/github_ssh_key.pub");
+    "${email} " + builtins.readFile (inputs.nix-secrets + "/github_ssh_key.pub");
 }

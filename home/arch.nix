@@ -8,9 +8,7 @@
 
   targets.genericLinux.enable = true;
 
-  home = {
-    username = "Hyper";
-    homeDirectory = "/home/Hyper";
-    stateVersion = "25.11";
-  };
+  home.username = "Hyper";
+  home.homeDirectory = "/home/Hyper";
+  home.stateVersion = "25.11";
 }

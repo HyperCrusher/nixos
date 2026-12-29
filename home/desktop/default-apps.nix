@@ -1,26 +1,30 @@
 { ... }:
 
+let
+  browser = "brave-origin.desktop";
+  player = "mpv.desktop";
+in
 {
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
-      "x-scheme-handler/http" = "brave-origin.desktop";
-      "x-scheme-handler/https" = "brave-origin.desktop";
-      "text/html" = "brave-origin.desktop";
-      "application/pdf" = "brave-origin.desktop";
-      "image/png" = "brave-origin.desktop";
-      "image/jpeg" = "brave-origin.desktop";
-      "image/gif" = "brave-origin.desktop";
-      "image/webp" = "brave-origin.desktop";
-      "image/svg+xml" = "brave-origin.desktop";
+      "x-scheme-handler/http" = browser;
+      "x-scheme-handler/https" = browser;
+      "text/html" = browser;
+      "application/pdf" = browser;
+      "image/png" = browser;
+      "image/jpeg" = browser;
+      "image/gif" = browser;
+      "image/webp" = browser;
+      "image/svg+xml" = browser;
       "inode/directory" = "thunar.desktop";
       "text/plain" = "emacs.desktop";
-      "video/mp4" = "mpv.desktop";
-      "video/x-matroska" = "mpv.desktop";
-      "video/webm" = "mpv.desktop";
-      "audio/mpeg" = "mpv.desktop";
-      "audio/flac" = "mpv.desktop";
-      "audio/ogg" = "mpv.desktop";
+      "video/mp4" = player;
+      "video/x-matroska" = player;
+      "video/webm" = player;
+      "audio/mpeg" = player;
+      "audio/flac" = player;
+      "audio/ogg" = player;
     };
   };
 }

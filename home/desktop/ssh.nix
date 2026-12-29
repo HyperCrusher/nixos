@@ -1,16 +1,19 @@
 { inputs, ... }:
 
+let
+  key = "~/.ssh/id_github";
+in
 {
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
     settings = {
       "github.com" = {
-        IdentityFile = "~/.ssh/id_github";
+        IdentityFile = key;
         IdentitiesOnly = "yes";
         StrictHostKeyChecking = "accept-new";
       };
-      "*".IdentityFile = "~/.ssh/id_github";
+      "*".IdentityFile = key;
     };
   };
 
