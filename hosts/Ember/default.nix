@@ -16,6 +16,7 @@
     ./wps.nix
     ./gaming.nix
     ./jellyfin.nix
+    ./ollama.nix
     ./virtualisation.nix
   ];
 
