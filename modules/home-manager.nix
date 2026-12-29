@@ -1,4 +1,4 @@
-{ inputs, machine, ... }:
+{ inputs, ... }:
 
 {
   imports = [
@@ -9,6 +9,6 @@
     useGlobalPkgs = true;
     useUserPackages = true;
     backupFileExtension = "CONFLICT";
-    extraSpecialArgs = { inherit inputs machine; };
+    extraSpecialArgs = { inherit inputs; };
   };
 }

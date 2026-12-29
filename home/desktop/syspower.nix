@@ -11,8 +11,6 @@ in
       name = "Reboot";
       exec = "${pkgs.systemd}/bin/systemctl reboot";
       icon = "system-reboot";
-      terminal = false;
-      type = "Application";
       categories = [ "System" ];
     };
 
@@ -20,8 +18,6 @@ in
       name = "Shutdown";
       exec = "${pkgs.systemd}/bin/systemctl poweroff";
       icon = "system-shutdown";
-      terminal = false;
-      type = "Application";
       categories = [ "System" ];
     };
 
@@ -29,8 +25,6 @@ in
       name = "Logout";
       exec = "${logoutScript}/bin/logout-wrapper";
       icon = "system-log-out";
-      terminal = false;
-      type = "Application";
       categories = [ "System" ];
     };
   };

@@ -15,8 +15,6 @@ in
       genericName = "Text Editor";
       exec = "${emacsFrame}/bin/emacs-frame %F";
       icon = "emacs";
-      terminal = false;
-      type = "Application";
       categories = [
         "Development"
         "TextEditor"
